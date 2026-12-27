@@ -3,6 +3,26 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+
+
+# Archivos de configuración
+Web.config
+Web - Copy.config
+Web.config.bak
+
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Respaldos
+*.bak
+
+
+
+
 # User-specific files
 *.rsuser
 *.suo
