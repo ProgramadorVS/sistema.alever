@@ -1,0 +1,61 @@
+﻿body {
+}
+#paciente
+{
+	position:absolute;
+	top:10%;
+	left:3%;
+}
+#busqueda
+{
+	position:absolute;
+	top:47%;
+	left:3%;
+}
+#buscar
+{
+	position:absolute;
+	top:20%;
+	left:100%;
+}
+#pacientes
+{
+	position:absolute;
+	top:53%;
+	left:3%;
+}
+#consultas
+{
+	position:absolute;
+	top:53%;
+	left:30%;
+}
+#referenciales
+{
+	position:absolute;
+	top:10%;
+	left:50%;
+}
+#pendiente
+{
+    
+	position:absolute;
+	top:35%;
+	left:50%;
+}
+#rblexpsexo
+{
+	position:absolute;
+	top:16.5%;
+	left:27%;
+}
+#edad
+{
+	position:absolute;
+	top:16.5%;
+	left:50%;
+}
+#siguiente
+{	
+	margin:1px;	
+}

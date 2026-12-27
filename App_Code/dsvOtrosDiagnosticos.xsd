@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsvOtrosDiagnosticos" targetNamespace="http://tempuri.org/dsvOtrosDiagnosticos.xsd" xmlns:mstns="http://tempuri.org/dsvOtrosDiagnosticos.xsd" xmlns="http://tempuri.org/dsvOtrosDiagnosticos.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="clinicaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="clinicaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.clinicaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="Vista_Otros_DiagnosticosTableAdapter" GeneratorDataComponentClassName="Vista_Otros_DiagnosticosTableAdapter" Name="Vista_Otros_Diagnosticos" UserDataComponentName="Vista_Otros_DiagnosticosTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="clinicaConnectionString (Web.config)" DbObjectName="Vista_Otros_Diagnosticos" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT Expediente, Clave, Nombre, Diagnostico FROM dbo.Vista_Otros_Diagnosticos
+Where Expediente=Expediente</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Expediente" DataSetColumn="Expediente" />
+              <Mapping SourceColumn="Clave" DataSetColumn="Clave" />
+              <Mapping SourceColumn="Nombre" DataSetColumn="Nombre" />
+              <Mapping SourceColumn="Diagnostico" DataSetColumn="Diagnostico" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsvOtrosDiagnosticos" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="dsvOtrosDiagnosticos" msprop:Generator_UserDSName="dsvOtrosDiagnosticos">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Vista_Otros_Diagnosticos" msprop:Generator_TableClassName="Vista_Otros_DiagnosticosDataTable" msprop:Generator_TableVarName="tableVista_Otros_Diagnosticos" msprop:Generator_TablePropName="Vista_Otros_Diagnosticos" msprop:Generator_RowDeletingName="Vista_Otros_DiagnosticosRowDeleting" msprop:Generator_UserTableName="Vista_Otros_Diagnosticos" msprop:Generator_RowChangingName="Vista_Otros_DiagnosticosRowChanging" msprop:Generator_RowEvHandlerName="Vista_Otros_DiagnosticosRowChangeEventHandler" msprop:Generator_RowDeletedName="Vista_Otros_DiagnosticosRowDeleted" msprop:Generator_RowEvArgName="Vista_Otros_DiagnosticosRowChangeEvent" msprop:Generator_RowChangedName="Vista_Otros_DiagnosticosRowChanged" msprop:Generator_RowClassName="Vista_Otros_DiagnosticosRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Expediente" msprop:Generator_ColumnVarNameInTable="columnExpediente" msprop:Generator_ColumnPropNameInRow="Expediente" msprop:Generator_ColumnPropNameInTable="ExpedienteColumn" msprop:Generator_UserColumnName="Expediente" type="xs:int" />
+              <xs:element name="Clave" msprop:Generator_ColumnVarNameInTable="columnClave" msprop:Generator_ColumnPropNameInRow="Clave" msprop:Generator_ColumnPropNameInTable="ClaveColumn" msprop:Generator_UserColumnName="Clave" type="xs:int" />
+              <xs:element name="Nombre" msprop:Generator_ColumnVarNameInTable="columnNombre" msprop:Generator_ColumnPropNameInRow="Nombre" msprop:Generator_ColumnPropNameInTable="NombreColumn" msprop:Generator_UserColumnName="Nombre">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Diagnostico" msprop:Generator_ColumnVarNameInTable="columnDiagnostico" msprop:Generator_ColumnPropNameInRow="Diagnostico" msprop:Generator_ColumnPropNameInTable="DiagnosticoColumn" msprop:Generator_UserColumnName="Diagnostico">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Vista_Otros_Diagnosticos" />
+      <xs:field xpath="mstns:Expediente" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,60 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="masterclinicaingreso.master.cs" Inherits="masterclinicaingreso" EnableViewState="true" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <link rel="shortcut Icon" href="images/icon.ico"/>
+    <title>Clinica de Alergia Web</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <meta name="keywords" content="jquery, ajax, menu, desplegable, dropdown" />    
+    
+    <link href="css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link href="css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    <link href="../css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link href="../css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    <link href="../../css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link href="../../css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+        
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/csshorizontalmenu.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jquery-1.6.2.min.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jsclinica.js") %>' ></script>
+         
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div id="centrocontenedor">
+        <div id="contenido">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+
+            </asp:ContentPlaceHolder>
+        </div>
+        <asp:ContentPlaceHolder id="ContentPlaceHolder3" runat="server">
+
+        </asp:ContentPlaceHolder>
+        <asp:ContentPlaceHolder id="ContentPlaceHolder2" runat="server">
+        </asp:ContentPlaceHolder>
+          <div id="piepagina">
+      <table width="100%"><tr>
+             <td  width="30%">
+           
+            </td>
+             <td width="36%">
+            Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER.
+            </td>
+            <td width="33%">
+             <asp:Label ID="fechaactual" runat="server" Font-Size="Medium"></asp:Label>    
+            </td>
+            </tr></table>
+    </div>
+    </div>     
+    </form>
+</body>
+</html>
+

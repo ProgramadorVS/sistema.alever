@@ -1,0 +1,121 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="masterclinicagraf.master.cs" Inherits="masterclinicagraf" EnableViewState="true" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <link rel="shortcut Icon" href="images/icon.ico" />
+    <title>Clinica de Alergia Web</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-15" />
+
+    <meta name="keywords" content="jquery, ajax, menu, desplegable, dropdown" />    
+    
+    <link id="Link1" href="css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link id="Link2" href="css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    <link id="Link3" href="../css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link id="Link4" href="../css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    <link id="Link5" href="../../css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link id="Link6" href="../../css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/csshorizontalmenu.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jquery-1.6.2.min.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jsclinica.js") %>' ></script>
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>    
+    <form id="form1" runat="server">   
+      <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+     
+      <div  id="contenidoexp"> 
+     
+               
+        <div >
+            <div class="horizontalcssmenu">
+                  <ul id="cssmenu1">
+	                <li><a href="#">Archivo</a>
+    	                <ul>
+                            <li><asp:LinkButton ID="lbtn_graficapeso" runat="server" onclick="lbtn_graficapeso_Click">Grafica de Peso</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_graficatalla" runat="server" onclick="lbtn_graficatalla_Click">Grafica de Talla</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_graficata" runat="server" onclick="lbtn_graficata_Click">Grafica T/A</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_generarreporte" runat="server" onclick="lbtn_generarreporte_Click">Imprimir Grafica</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_regresarvisor" runat="server" onclick="lbtn_regresarvisor_Click">Regresar al Visor</asp:LinkButton></li>                                                        
+                        </ul>
+                    </li>            
+                    <li><a href="#">Vistas</a>
+    	                <ul >
+        	                <li><asp:LinkButton ID="lbtn_zoom1" runat="server" onclick="lbtn_zoom1_Click">Zoom de 1/3</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_zoom2" runat="server" onclick="lbtn_zoom2_Click">Zoom de 2/3</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_zoom3" runat="server" onclick="lbtn_zoom3_Click">Zoom de 3/4</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_completa" runat="server" onclick="lbtn_completa_Click">Grafica completa</asp:LinkButton></li>
+                        </ul>
+                    </li>                                                              
+                </ul>
+            </div>
+            <div id="bievenida">
+                <asp:Label ID="lbbienvanido" runat="server" Text="Bievenid@:"></asp:Label>
+                <asp:Label ID="lbsecion" runat="server" Font-Bold="True"></asp:Label>
+                <asp:LinkButton ID="lbtncerrasecion" runat="server" onclick="lbtncerrasecion_Click" >[Cerrar sesión]</asp:LinkButton>
+            </div>
+        </div>
+       
+        <div id="barraherramientasgrafi">
+            <div id="Div1">                
+                <asp:ImageButton ID="ibtn_peso" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/peso.png" ToolTip="Grafica de peso" onclick="ibtn_peso_Click"/>
+                <asp:ImageButton ID="ibtn_talla" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/talla.png" ToolTip="Grafica de talla" onclick="ibtn_talla_Click" />
+                <asp:ImageButton ID="ibtn_ta" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/ta.png" ToolTip="Grafica de T/A" onclick="ibtn_ta_Click"/>&nbsp;&nbsp;&nbsp;
+                        <asp:ImageButton ID="ibtn_imp" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/imprimirinfo.png" ToolTip="Imprimir Grafica" onclick="lbtn_generarreporte_Click"/>&nbsp;&nbsp;&nbsp;
+                <asp:ImageButton ID="ibtn_zoom1" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/zoom.png" ToolTip="Zoom 1/4" onclick="ibtn_zoom1_Click"/>
+                <asp:ImageButton ID="ibtn_zoom2" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/zoom.png" ToolTip="Zoom 2/4" onclick="ibtn_zoom2_Click"/>&nbsp;&nbsp;&nbsp;
+                <asp:ImageButton ID="ibtn_zoom3" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/zoom.png" ToolTip="Zoom 3/4" onclick="ibtn_zoom3_Click"/>&nbsp;&nbsp;&nbsp;
+                <asp:ImageButton ID="ibtn_zoom4" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/zoom.png" ToolTip="Grafica completa" onclick="ibtn_zoom4_Click"/>
+                <asp:ImageButton ID="ibtn_visor" runat="server" Width="35px" CssClass="ibuton" 
+                    ImageUrl="~/images/visor.png" ToolTip="Regresar al visor" onclick="ibtn_visor_Click" 
+                />
+                
+            </div> 
+        </div>
+     
+       
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+
+            </asp:ContentPlaceHolder>
+       
+
+     
+        
+      
+     
+     
+      </div>
+    <div id="piepagina">
+      <table width="100%"><tr>
+             <td  width="30%">
+           
+            </td>
+             <td width="36%">
+                 <asp:Label ID="Label1" runat="server" Font-Size="8pt" 
+                     Text="Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER."></asp:Label>
+            
+            </td>
+            <td width="33%">
+             <asp:Label ID="fechaactual" runat="server" Font-Size="8pt" ></asp:Label>    
+            </td>
+            </tr></table>
+    </div>
+     
+    </form>
+</body>
+</html>
+

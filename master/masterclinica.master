@@ -1,0 +1,452 @@
+<%@ Master  Language="C#" AutoEventWireup="true" CodeFile="masterclinica.master.cs" Inherits="masterclinica" EnableViewState="true" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <link rel="shortcut Icon" href="images/icon.ico"/>
+    <title>Clinica de Alergia Web</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-15" />
+    <meta name="keywords" content="jquery, ajax, menu, desplegable, dropdown" />    
+    
+    <link id="Link1" href="css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    
+    <link id="Link2" href="../css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link href="../css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    <link href="css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>       
+    
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/csshorizontalmenu.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jquery-1.6.2.min.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jsclinica.js") %>' ></script>
+        
+    <link href="css/ui-lightness/jqueryui.custom.css" rel="stylesheet" type="text/css" />
+    <script src='<%= Page.ResolveUrl("~/js/jquery.min.js") %>' type="text/javascript"></script>
+    <script src='<%= Page.ResolveUrl("~/js/jqueryui.custom.min.js") %>' type="text/javascript"></script>
+
+
+    <script language="javascript" type="text/javascript">
+        $(function () {
+            $("#dialog-espera").dialog({
+                autoOpen: false,
+                height: 450,
+                width: 550,
+                modal: true,
+                buttons: {
+                    "Guardar": function () {                        
+                        var nombre = ""; 
+                        var rfc = "";
+                        var docimiclio = "";
+                        var estado = "";
+                        var estado = "";
+                        $.ajax({
+                            type: 'POST',
+                            url: 'Default.aspx/insertarGrupo',
+                            data: '{"name":"' + name + '", "surname":"' + surname + '", "age":"' + age + '", "ciudad":"' + ciudad + '"}',
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+                            success: function (msg) {
+                                if (msg.d) {
+                                    alert("Successfully added new item");
+                                }
+                            },
+                            error: function () {
+                                alert("Algunos problemas... Verificar la información");
+                            }
+                        });
+                    },
+                    "Guardar y cerrar": function () {
+                        var name = "";
+                        var surname = "";
+                        var age = "";
+                        var ciudad = "";
+                        $.ajax({
+                            type: 'POST',
+                            url: 'Default.aspx/AddNewItem',
+                            data: '{"name":"' + name + '", "surname":"' + surname + '", "age":"' + age + '", "ciudad":"' + ciudad + '"}',
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+                            success: function (msg) {
+                                if (msg.d) {
+                                    alert("Successfully added new item");
+                                }
+                            },
+                            error: function () {
+                                alert("Algunos problemas... Verificar la información");
+                            }
+                        });
+                        $(this).dialog("close");
+                        return true;
+                    },
+                    "Cancelar": function () {
+                        $(this).dialog("close");
+
+                    }
+                }
+            });
+            $("#crear-grupo")
+            .button()
+            .click(function () {
+                $("#dialog-grupo").dialog("open");
+            });
+        });        
+    </script>
+
+    <script language="javascript" type="text/javascript">
+        $(function () {
+            $("#dialog").dialog({                
+                autoOpen: false,
+                height: 200,
+                width: 500,                
+                show: {
+                    effect: "blind",
+                    duration: 500
+                },
+                hide: {
+                    effect: "explode",
+                    duration: 500
+                }
+            });
+
+            $("#lbtn_pacienteespera").click(function () {
+                $("#dialog").dialog("open");
+            });
+        });        
+    </script>
+
+    <script language="javascript" type="text/javascript">
+
+
+        function seguroespera(exp) {
+        
+        
+        if (!confirm('Esta seguro que desea Eliminar al paciente de la lista de Espera ?')) {
+            return false;
+        }
+        else
+        {      
+            window.location = "expediente.aspx?experaborra=" + exp;
+            return true;
+        }
+      
+    }
+
+
+
+// funcion que se ejecuta cuando le das seleccionar al paciente en espera
+        function buscar(exp) {
+            //var id = $("#grid_pacientesespera_lbexpe_0").text();
+            $.ajax({
+                type: 'POST',
+                url: 'expediente.aspx/consultarExpediente',
+                data: '{"id":"' + exp + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (msg) {
+                    //alert(msg);
+                    var dividir = msg.d.split("@#~");
+                    //    alert(dividir[1]);
+
+                    $("#ctl00_ContentPlaceHolder1_UpdatePanel1").html(dividir[1]);
+
+                    var datos = dividir[0].split("&");
+                    //  alert(dividir[0]);
+                    // ctl00$ContentPlaceHolder1$
+                  //  alert(datos[0]);
+                    $("#ctl00_ContentPlaceHolder1_tbexpeidente").val(datos[0]);
+                    $("#ctl00_ContentPlaceHolder1_tbnombre").val(datos[1]);
+                    $("#ctl00_ContentPlaceHolder1_text_nombre").val(datos[1]);
+
+                    //$("#ContentPlaceHolder1_grid_pacientes").refresh();
+
+                    $("#ctl00_ContentPlaceHolder1_tbfecharegistro").val(datos[2]);
+                    $("#ctl00_ContentPlaceHolder1_fregistroTextBox").val(datos[3]);
+
+                    if (datos[4] == "True") {
+
+                        $("#ctl00_ContentPlaceHolder1_rblsexo").val(1);
+                    } else {
+
+                        $("#ctl00_ContentPlaceHolder1_rblsexo").val(0);
+
+                    }
+
+
+                    $("#ctl00_ContentPlaceHolder1_tbedad").val(datos[5]);
+                    $("#ctl00_ContentPlaceHolder1_paisTextBox").val(datos[6]);
+                    $("#ctl00_ContentPlaceHolder1_padreTextBox").val(datos[7]);
+                    $("#ctl00_ContentPlaceHolder1_ocupacionpTextBox").val(datos[8]);
+                    $("#ctl00_ContentPlaceHolder1_madreTextBox").val(datos[9]);
+                    $("#ctl00_ContentPlaceHolder1_ocupacionmTextBox").val(datos[10]);
+                    $("#ctl00_ContentPlaceHolder1_conyugeTextBox").val(datos[11]);
+                    $("#ctl00_ContentPlaceHolder1_ocupacioncTextBox").val(datos[12]);
+                    $("#ctl00_ContentPlaceHolder1_fnacimientoTextBox").val(datos[13]);
+                    $("#ctl00_ContentPlaceHolder1_direccionTextBox").val(datos[14]);
+
+                    $("#ctl00_ContentPlaceHolder1_estadoTextBox").val(datos[15]); //pais
+                    $("#ctl00_ContentPlaceHolder1_cpTextBox").val(datos[16]);
+
+                    $("#ctl00_ContentPlaceHolder1_ciudadTextBox").val(datos[17]);
+                    $("#ctl00_ContentPlaceHolder1_tbtelefono").val(datos[18]);
+                    $("#ctl00_ContentPlaceHolder1_tbtelefono2").val(datos[19]);
+                    $("#ctl00_ContentPlaceHolder1_tbemail").val(datos[20]);
+                    $("#ctl00_ContentPlaceHolder1_recomiendaTextBox").val(datos[21]);
+                    $("#ctl00_ContentPlaceHolder1_domicilioTextBox").val(datos[22]);
+
+                    $("#ctl00_ContentPlaceHolder1_txt_pediente_consulta").val(datos[23]);
+                    $("#ctl00_ContentPlaceHolder1_txt_diagnostico").val(datos[25]);
+                    $("#ctl00_ContentPlaceHolder1_txt_tratamiento").val(datos[26]);
+
+                    var xmotivos;
+
+                    xmotivos = datos[27] + " \n " + datos[28] + "\n Peso:" + datos[29] + " Talla:" + datos[30] + " T. Arterial:" + datos[31] + "/" + datos[32] + " Temperatura:" + datos[33]
+                    $("#ctl00_ContentPlaceHolder1_txt_motivos_consulta").val(xmotivos);
+                    $("#ctl00_ContentPlaceHolder1_ciudadTextBox").val(datos[34]); //cp
+                    $("#ctl00_ContentPlaceHolder1_txtConsulta").val(datos[35]);
+                    $("#ctl00_ContentPlaceHolder1_tbedadActual").val(datos[36]);
+                },
+                error: function () {
+
+                    alert("Existen algunos problemas para consultar los datos");
+                }
+            });
+
+          
+        }
+
+    </script>
+
+    <style type="text/css">
+        fieldset { padding:0; border:0; margin-top:5px; }
+        h1 { font-size: 1.2em; margin: .6em 0; }
+        div#users-contain { width: 350px; margin: 10px 0; }
+        div#users-contain table { margin: 1em 0; border-collapse: collapse; width: 100%; }
+        div#users-contain table td, div#users-contain table th { border: 1px solid #eee; padding: .6em 10px; text-align: left; }
+        .ui-dialog .ui-state-error { padding: .3em; }
+        .validateTips { border: 1px solid transparent; padding: 0.3em; }
+        .ui-widget-header { background: #98bf4f; }
+    </style>
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body >
+    <form id="form1" runat="server">   
+    
+    <asp:ScriptManager ID="ScriptManager1" runat="server">
+    </asp:ScriptManager>
+        <div id="pagina">
+                 <div id="contenido">
+                <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>            
+            </div> 
+          
+            <div id="dialog" title="Paciente en espera">                                
+                <div align="center">
+                    <table class="mGrid">
+                        <tbody>
+                            <asp:Literal ID="litbpacienteespera" runat="server"></asp:Literal>
+                        </tbody>
+                    </table>                    
+                </div>
+              
+            </div>
+            <div id="barraherramientas">
+                <asp:ImageButton ID="ibtn_actudatos" runat="server" Width="35px" CssClass="ibuton" ImageUrl="~/images/actulizardatos.png" ToolTip="Actualizar datos" onclick="ibtn_actudatos_Click"/>           
+                <asp:ImageButton ID="ibtn_nuevopaciente" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/1A.png" ToolTip="Nuevo paciente" onclick="ibtn_nuevopaciente_Click"/>
+                <asp:ImageButton ID="ibtn_nuevaconsulta" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/2.png" ToolTip="Crear una nueva consulta para paciente seleccionado" onclick="ibtn_nuevaconsulta_Click" />
+                <asp:ImageButton ID="ibtn_modificarhistcli" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/3.png" ToolTip="Modificar datos de la Historia clinica" onclick="ibtn_modificarhistcli_Click"/>&nbsp;&nbsp;&nbsp;
+                <asp:ImageButton ID="ibtn_modificarconsulta" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/4.png" ToolTip="Modificar consulta seleccionada" onclick="ibtn_modificarconsultas_Click"/>
+                <asp:ImageButton ID="ibtn_invocararchivomuerto" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/5.png" ToolTip="Invocar modulo de archivo muerto" onclick="ibtn_invocararchivomuerto_Click"/>&nbsp;&nbsp;&nbsp;
+                <asp:ImageButton ID="ibtn_reportefichaingreso" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/6.png" ToolTip="Generar reporte de la ficha ingreso del cliente seleccionado" onclick="ibtn_reportefichaingreso_Click"/>&nbsp;&nbsp;&nbsp;
+              
+                <asp:ImageButton ID="ibtn_reportepruebcutaneas" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/9.png" ToolTip="Generar un reporte de pruebas cutaneas" onclick="ibtn_reportepruebcutaneas_Click"/>
+                <asp:ImageButton ID="ibtn_reporteconsulta" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/10.png" ToolTip="Generar un reporte de la consulta seleccionada" onclick="ibtn_reporteconsulta_Click"/>
+                <asp:ImageButton ID="ibtn_reportetodaconsulta" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/11.png" ToolTip="Generar el reporte de todas las consultas" onclick="ibtn_reportetodaconsulta_Click"/>
+                <asp:ImageButton ID="ibtn_reporteresultadoexa" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/12.png" ToolTip="Generar reporte del resultados de los exámenes" onclick="ibtn_reporteresultadoexa_Click"/>
+                <asp:ImageButton ID="ibtn_tipopaciente" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/13.png" ToolTip="Invoca el catalogo tipo de paciente" onclick="ibtn_tipopaciente_Click"/>
+                <asp:ImageButton ID="ibtn_pruebascuatanes" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/14.png" ToolTip="Invoca el catalogo de pruebas cutaneas" onclick="ibtn_pruebascuatanes_Click"/>
+                <asp:ImageButton ID="ibtn_diagnosticoprincipal" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/15.png" ToolTip="Invoca el catalogo de diagnostico principal" onclick="ibtn_diagnosticoprincipal_Click"/>
+                    <asp:ImageButton ID="ibtn_diagnosticosecundario" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/15.png" ToolTip="Invoca el catalogo de diagnostico secundario" onclick="ibtn_diagnosticosecundario_Click"/>
+                <asp:ImageButton ID="ibtn_exacosnsultas" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/17.png" ToolTip="Invoca el catalogo exámenes de consultas" onclick="ibtn_exacosnsultas_Click"/>
+                <asp:ImageButton ID="ibtn_medicamentos" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/18.png" ToolTip="Invoca al catalogo de medicamentos" onclick="ibtn_medicamentos_Click"/>
+                <asp:ImageButton ID="ibtn_modulograficacion" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/19.png" ToolTip="Invoca modulo de graficacion" onclick="ibtn_modulograficacion_Click"/>
+                <asp:ImageButton ID="ibtn_cambiarpass" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/20.png" ToolTip="Cambiar contraseña del usuario" onclick="ibtn_cambiarpass_Click"/>
+                <asp:ImageButton ID="ibtn_nuevousuarios" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/21.png" ToolTip="Alta de nuevo usuario en la red" onclick="ibtn_nuevousuarios_Click"/>
+                <asp:ImageButton ID="ibtn_acercade" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/22.png" ToolTip="Acerca de clinica alergica web" onclick="ibtn_acercade_Click"/>
+                <asp:ImageButton ID="ibtn_salir" runat="server" Width="35px" 
+                    CssClass="ibuton" ImageUrl="~/images/salir.png" ToolTip="Salir (cerrar sesión web)" onclick="ibtn_salir_Click" OnClientClick="if(!confirm('Esta seguro que desea cerrar su Sessión?')){return false;};"/>
+            
+                
+                
+                <asp:ImageButton ID="ibtn_previo" Visible="false" runat="server" Width="35px" CssClass="ibuton" ImageUrl="~/images/previo.png" ToolTip="Anterior" onclick="ibtn_previo_Click"/>
+                <asp:ImageButton ID="ibtn_siguiente" Visible="false" runat="server" Width="35px" CssClass="ibuton" ImageUrl="~/images/siguiente.png" ToolTip="Siguiente" onclick="ibtn_siguiente_Click"/>
+            
+            
+            </div>
+            <div id="menu">
+                <div class="horizontalcssmenu">
+                    <ul id="cssmenu1">
+	                    <li><a href="#">Archivo</a>
+    	                    <ul>
+                                <li><asp:LinkButton ID="lbtn_nuevopaci" runat="server"   onclick="lbtn_nuevopaci_Click">Nuevo Paciente</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_nuevaconsulta" runat="server" onclick="lbtn_nuevaconsulta_Click" OnClientClick="if(!confirm('Esta seguro que desea crear una nueva consulta?')){return false;};">Nueva Consulta</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_modificarexp" runat="server" onclick="lbtn_modificarexp_Click">Modificar Expediente</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_modiconsulta" runat="server" onclick="lbtn_modiconsulta_Click">Modificar Consulta</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_archivomuerto" runat="server" onclick="lbtn_archivomuerto_Click">Archivo Muerto</asp:LinkButton></li>                            
+                                <li>
+                            
+                                    <a href="#" id="lbtn_pacienteespera">Paciente en espera</a>
+                                 
+                                </li>
+                             
+                                <li><asp:LinkButton ID="lbtn_regresarvisor" runat="server" onclick="lbtn_regresarvisor_Click" OnClientClick="if(!confirm('Esta seguro que desea regresar al Visor')){return false;};">Regresar al Visor</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbimprimir" runat="server" OnClientClick="javascript:window.print();">Imprimir</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbsalir" runat="server" onclick="lbsalir_Click">Salir</asp:LinkButton></li>
+                            </ul>
+                        </li>            
+                        <li><a href="#">Reportes</a>
+    	                    <ul >
+        	                    <li><asp:HyperLink ID="HyperLink6" runat="server" >Expedientes</asp:HyperLink>
+                                    <ul id="submenu">
+                                        <li><asp:LinkButton ID="lbtn_ficheingreso" runat="server" onclick="lbtn_ficheingreso_Click">Ficha de Ingreso</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_DocFirma" runat="server" onclick="lbtn_DocFirma_Click">Aviso/Consentimiento Firmados</asp:LinkButton></li>
+                                        
+                                        <li><asp:LinkButton ID="lbtn_sintomasprinciales" runat="server" onclick="lbtn_sintomasprinciales_Click">Sintomas Principales /Evolución</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_atecendesheredofami" runat="server" onclick="lbtn_atecendesheredofami_Click">Antecedentes heredo familiares / Perinatales</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_carnetvaci" runat="server" onclick="lbtn_carnetvaci_Click">Carnet de vacunación</asp:LinkButton></li>
+                                       
+                                        <li><asp:LinkButton ID="lbtn_antecepatomedio" runat="server" onclick="lbtn_antecepatomedio_Click">Antecedentes patologicos / Medio ambiente</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_explofisica" runat="server" onclick="lbtn_explofisica_Click">Exploración Física</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_diagnostico" runat="server" onclick="lbtn_diagnostico_Click">Diagnostico</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_otrodiagnostico" runat="server" onclick="lbtn_otrodiagnostico_Click">Otro Diagnostico</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_resultadoexam" runat="server" onclick="lbtn_resultadoexam_Click">Resultado de examenes Laboratorio</asp:LinkButton></li>                   
+                                        <li><asp:LinkButton ID="LinkButton1" runat="server" onclick="lbtn_resultadoexamGabinete_Click">Resultado de examenes Gabinete</asp:LinkButton></li>   
+                                        <li><asp:LinkButton ID="LinkButton2" runat="server" onclick="lbtn_resultadoexamPulmonares_Click">Pruebas de Funcionamiento Pulmonar</asp:LinkButton></li>   
+                                        <li><asp:LinkButton ID="lbtn_resultadocuatenas" runat="server" onclick="lbtn_resultadocuatenas_Click">Resultado de pruebas cutaneas</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_ordenespruebacut" runat="server" onclick="lbtn_ordenespruebacut_Click">Ordenes de pruebas cutaneas</asp:LinkButton></li>
+                                    </ul>
+                                </li>
+                                <li><asp:HyperLink ID="HyperLink7" runat="server" >Consulta</asp:HyperLink>
+                                    <ul id="submenu">
+                                        <li><asp:LinkButton ID="lbtn_consultaseleccionada" runat="server" onclick="lbtn_consultaseleccionada_Click">Consulta seleccionada</asp:LinkButton></li>                                    
+                                        <li><asp:LinkButton ID="lbtn_todoasconsultas" runat="server" onclick="lbtn_todoasconsultas_Click">Todas las consultas</asp:LinkButton></li>                                    
+                                        <li><asp:LinkButton ID="lbtn_resultadoexamenes" runat="server" onclick="lbtn_resultadoexamenes_Click">Resultado de examenes</asp:LinkButton></li>                                    
+                                    </ul>
+                                </li>
+                               
+                                <li><asp:LinkButton ID="lbtn_asistenciaconsulta" runat="server" onclick="lbtn_asistenciaconsultas_Click">Asistencia a consulta</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_asistenciafrasco" runat="server" onclick="lbtn_asistenciafrascos_Click">Asistencia por frasco de vacuna</asp:LinkButton></li>
+                                
+                                <li><asp:LinkButton ID="lbtn_padiatrica" runat="server" onclick="lbtn_padiatrica_Click">Asistencia vacunas pediatrica</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_asistenciaporpruebacutaneas" runat="server" onclick="lbtn_asistenciaporpruebacutaneas_Click">Asistencia por pruebas cutaneas</asp:LinkButton></li>
+                                <li><asp:LinkButton ID="lbtn_asistenciaporinhaloterapia" runat="server" onclick="lbtn_asistenciaporinhaloterapia_Click">Asistencia por inhaloterapia</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_listatotaldepacientes" runat="server" onclick="lbtn_listatotaldepacientes_Click">Lista total de pacientes</asp:LinkButton></li>                            
+                                
+                                
+                               
+                                <li><asp:LinkButton ID="lbtn_repdirecciones" runat="server" onclick="lbtn_repdirecciones_Click">Lista pacientes y direcciones</asp:LinkButton></li>
+                                
+                      
+                            </ul>
+                        </li>                                          
+                        <li><a href="#">Catálogos</a>
+                            <ul >
+                                <li><asp:HyperLink ID="hl_cattipospacientes" runat="server" NavigateUrl="~/catalogos/cattipopaciente.aspx">Tipos de pacientes</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catpruebacut" runat="server" NavigateUrl="~/catalogos/catpruebascutaneas.aspx">Pruebas cutaneas</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catdiagpricipales" runat="server" NavigateUrl="~/catalogos/catdiagprincipal.aspx">Diagnosticos principales</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catdiagconsultas" runat="server" NavigateUrl="~/catalogos/catdiagconsulta.aspx">Diagnosticos de consultas</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catmedicamentos" runat="server" NavigateUrl="~/catalogos/catmedicamentos.aspx">Medicamentos</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catexamenes" runat="server" NavigateUrl="~/catalogos/catexamenes.aspx">Examenes</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_catgruposexamenes" runat="server" NavigateUrl="~/catalogos/catgrupoexamenes.aspx">Grupos de examenes</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_catlabclinicos" runat="server" NavigateUrl="~/catalogos/catlabclinicos.aspx">Laboratorios clinicos</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="lb_cuentas" runat="server" NavigateUrl="~/catalogos/catusuarios.aspx">Cuentas de usuarios</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_enviarmuerto" runat="server" NavigateUrl="~/catalogos/archivomuertomasivo.aspx">Enviar a archivo muerto</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_pacientes" runat="server" NavigateUrl="~/catalogos/catpacientes.aspx">Catálogo de Pacientes</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/catalogos/catVacunas.aspx">Catálogo de Vacunas</asp:HyperLink></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Herramientas</a>
+                            <ul >
+                                <li><asp:LinkButton ID="lbtn_graficador" runat="server" onclick="lbtn_graficador_Click" >Graficador</asp:LinkButton></li>
+                                <li><asp:HyperLink ID="hp_cambiocontra" runat="server" NavigateUrl="~/catalogos/cuentausuario.aspx">Cambio de contraseña</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hp_permisos" runat="server" NavigateUrl="~/catalogos/catalogobtns.aspx">Permisos de Usuario</asp:HyperLink></li> 
+                                <li><asp:HyperLink ID="hp_usuarios" runat="server" NavigateUrl="~/catalogos/catusuarios.aspx">Admin. Usuario</asp:HyperLink></li>                        
+                       
+                              
+                            </ul>
+                        </li>
+                        <li><a href="#">Ventanas</a>
+                            <ul >
+                                <li><asp:LinkButton ID="lbtn_vfichaingreso" runat="server" onclick="lbtn_vfichaingreso_Click">Ficha de ingreso</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vsintomasprinci" runat="server" onclick="lbtn_vsintomasprinci_Click">Sintomas principales / evolución</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vanteceheredo" runat="server" onclick="lbtn_vanteceheredo_Click">Antecedentes heredo familiares / perinatales</asp:LinkButton></li>                                    
+                                <li><asp:LinkButton ID="lbtn_vcarnetvacuna" runat="server" onclick="lbtn_vcarnetvacuna_Click">Carnet de vacunación</asp:LinkButton></li>                                
+                                <li><asp:LinkButton ID="lbtn_vantecepato" runat="server" onclick="lbtn_vantecepato_Click">Antecedentes patologicos / medio ambiente</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vexplofisica" runat="server" onclick="lbtn_vexplofisica_Click">Exploración Física</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vdiagnosotico" runat="server" onclick="lbtn_vdiagnosotico_Click">Diagnostico</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vresultadoexa" runat="server" onclick="lbtn_vresultadoexa_Click">Resultado de examenes</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vpruebacutaneas" runat="server" onclick="lbtn_vpruebacutaneas_Click">Pruebas cutaneas</asp:LinkButton></li>                            
+                                <li><asp:LinkButton ID="lbtn_vconsultas" runat="server" onclick="lbtn_vconsultas_Click">Consultas</asp:LinkButton></li>                            
+                            </ul>
+                        </li>
+                        <li><a href="#">Ayuda</a>
+                            <ul >
+
+                                <li><asp:HyperLink ID="hp_recepcion" runat="server" NavigateUrl="~/ingresodepaciente.aspx">Modulo de recepción</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hp_acercade" runat="server" NavigateUrl="~/acercade.aspx">Acerca de...</asp:HyperLink></li>                        
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div id="bievenida">
+                    <%--<asp:Label ID="lbbienvanido" runat="server" Text="Bievenid@:"></asp:Label>--%>
+                    <asp:Label ID="lbsecion" runat="server" Font-Bold="True"></asp:Label>                
+                    <asp:LinkButton ID="lbtncerrasecion" runat="server" onclick="lbtncerrasecion_Click" OnClientClick="if(!confirm('Esta seguro que desea cerrar Sessión?')){return false;};"><img alt="" src="images/logout.png" style="height: 18px; width: 18px" /></asp:LinkButton>
+                </div>
+            </div>        
+            <div id="piepagina">
+            <table width="100%"><tr>
+             <td  width="30%">
+           
+              
+           
+            </td>
+             <td width="36%">
+            Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER.
+            </td>
+            <td width="33%">
+             <asp:Label ID="fechaactual" runat="server" Font-Size="Medium"></asp:Label>    
+            </td>
+            </tr></table>
+               
+                          
+            </div>
+          
+ 
+        </div>
+    </form>
+</body>
+</html>
+

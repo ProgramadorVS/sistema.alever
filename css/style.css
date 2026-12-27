@@ -1,0 +1,114 @@
+html
+{
+	overflow: auto;
+}
+
+body
+{
+	margin: 0;
+	padding: 0;		
+	font: menu;	
+	background-image: url('../images/verde.jpg');
+	/*background: #bebe5a;*/
+	background-attachment: fixed 
+}
+
+#centrocontenedor
+{
+	position: absolute;
+    left: 50%;
+    top: 40%;
+    height: 470px; /*300px/2*/
+    margin-top: -150px;    
+    width: 600px; /*400px/2*/
+    margin-left: -300px;   
+    border: 6px groove green;
+    border-radius: 20px 20px 20px 20px;
+    background:#ffffff;
+}
+
+#imagen
+{
+	position:relative;		
+	left: 15%;
+    top: 2%;
+}
+
+#datos
+{
+	position:relative;		
+	left: 0%;
+    top: -1%;
+    text-align:center;
+    font-family: cursive; 
+}
+
+#login
+{
+	position:relative;		
+	left: 0%;
+    top: -4%;
+    text-align:center;
+    font-family: cursive; 
+}
+
+#piepagina {	   
+    position: fixed;
+    bottom: 0;
+    width:600px; 
+    margin: 0;	
+	text-align: center;	
+	font-size: 12px;  
+}
+
+.textos
+{
+	border: 1.5px solid #42403d;	
+	background-color:#ffffff;	
+	border-radius: 4px 4px 4px 4px;	
+	font-size: 18px;
+	color:Gray;	
+	text-align:center;
+	font: italic bold 18px arial, helvetica;
+	
+}
+
+.textos:focus 
+{
+	border: 1.5px solid green;	
+	background-color:#e6f17e;	
+	font-family: cursive; 
+	font-size: 19px;
+	color:Black;	
+}
+.textosvisor
+{
+	border: 1.5px solid #42403d;	
+	background-color:#ffffff;
+	border-radius: 4px 4px 4px 4px;
+	font-family: cursive; 
+	font-size: 12px;
+	color:#196ba8;	
+	
+}
+.boton
+{
+	border: 1.5px solid #42403d;	
+	background-color:#ffffff;	
+	border-radius: 4px 4px 4px 4px;	
+	
+	font-family: cursive; 
+	font-size: 19px;
+}
+.boton:hover
+{
+	border: 1.5px solid green;	
+	background-color:#e6f17e;	
+}
+
+#fechaactual
+{    
+    margin-top: 10px;    
+    margin-left: 600px;
+    position:absolute;
+}

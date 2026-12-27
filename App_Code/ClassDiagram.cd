@@ -1,0 +1,436 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="clinicafichaingreso">
+    <Position X="0.5" Y="0.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="clinicafichaingreso.Datos_generalesDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Delegate Name="clinicafichaingreso.Antecedentes_MedicosRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="clinicafichaingreso.Datos_generalesRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="clinicafichaingreso.Antecedentes_MedicosDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="clinicafichaingreso.Antecedentes_MedicosRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="clinicafichaingreso.Datos_generalesRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="clinicafichaingreso.Antecedentes_MedicosRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="clinicafichaingreso.Datos_generalesRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>gAABAAAAAwAAAAJABQAAQAAAIAgCQBgAAAAAAAECBBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicafichaingreso.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="clinicarecetamedica">
+    <Position X="3.75" Y="0.5" Width="3.25" />
+    <NestedTypes>
+      <Delegate Name="clinicarecetamedica.Vista_Notas_Evolucion_Datos_GeneralesRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicarecetamedica.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="clinicarecetamedica.Vista_Notas_Evolucion_Datos_GeneralesDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicarecetamedica.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="clinicarecetamedica.Vista_Notas_Evolucion_Datos_GeneralesRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicarecetamedica.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="clinicarecetamedica.Vista_Notas_Evolucion_Datos_GeneralesRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicarecetamedica.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAEwAAAQJABAAAQAAAAAgCQBgAAAAAgAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\clinicarecetamedica.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="datos">
+    <Position X="0.75" Y="0.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAAAACCAAAAIACAAAAABAAAAAAQAAAgAgA=</HashCode>
+      <FileName>App_Code\datos.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsantecedentespato">
+    <Position X="4.75" Y="1" Width="2.75" />
+    <NestedTypes>
+      <Delegate Name="dsantecedentespato.Vista_Antecedestes_PatologicosRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantecedentespato.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsantecedentespato.Vista_Antecedestes_PatologicosDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantecedentespato.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsantecedentespato.Vista_Antecedestes_PatologicosRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantecedentespato.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsantecedentespato.Vista_Antecedestes_PatologicosRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantecedentespato.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAwAAAAJABAAAQAAAAAgCQBgAAAAAAMEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantecedentespato.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsantigenocomposicion">
+    <Position X="2.25" Y="0.75" Width="3" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="dsantigenocomposicion.Antigenos_FrascosRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantigenocomposicion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsantigenocomposicion.Antigenos_FrascosDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantigenocomposicion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsantigenocomposicion.Antigenos_FrascosRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantigenocomposicion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsantigenocomposicion.Antigenos_FrascosRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantigenocomposicion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAgAAACAwAAAAJABAAAQAAAAAgCQBgAAAAAAAEABFA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantigenocomposicion.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsantigenocomposicionTableAdapters.Antigenos_FrascosTableAdapter">
+    <Position X="1" Y="1" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsantigenocomposicion.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsarchivoMuertoTableAdapters.Vista_Archivo_MuertoTableAdapter">
+    <Position X="4" Y="1" Width="2.75" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsarchivomuerto.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsasistenciaconsultasTableAdapters.Vista_Asistencia_ConsultaTableAdapter">
+    <Position X="1.25" Y="1.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsasistenciaconsultas.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsCarnetVacunacionPedTableAdapters.Vista_Carnet_Vacunacion_PediatricaTableAdapter">
+    <Position X="1.5" Y="1.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dscarnetvacunacionped.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsDiagnosticosComunesTableAdapters.Vista_Diagnosticos_ComunesTableAdapter">
+    <Position X="1.75" Y="1.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsdiagnosticoscomunes.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsfichaingresoTableAdapters.Vista_Ficha_IngresoTableAdapter" Collapsed="true">
+    <Position X="2" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsfichaingreso.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsgraficadatosta">
+    <Position X="1.25" Y="1" Width="3" />
+    <NestedTypes>
+      <Delegate Name="dsgraficadatosta.Datos_TARowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficadatosta.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsgraficadatosta.Datos_TADataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficadatosta.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsgraficadatosta.Datos_TARow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficadatosta.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsgraficadatosta.Datos_TARowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficadatosta.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAAwABAAJABAAAQAAAAAkCQBgAAAAAAAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficadatosta.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsgraficadatostaTableAdapters.Datos_TATableAdapter">
+    <Position X="1.25" Y="1" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EAQAAGAAEAAAAAMAIAAAAAAAACEICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficadatosta.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsgraficatalla">
+    <Position X="1.25" Y="1.25" Width="3" />
+    <NestedTypes>
+      <Delegate Name="dsgraficatalla.Notas_EvolucionRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficatalla.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsgraficatalla.Notas_EvolucionDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficatalla.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsgraficatalla.Notas_EvolucionRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficatalla.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsgraficatalla.Notas_EvolucionRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficatalla.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAwAAAAJABAAIQAAAQAgCQDgAAAAAAAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsgraficatalla.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsListaExpediente">
+    <Position X="1" Y="0.75" Width="3.25" />
+    <NestedTypes>
+      <Delegate Name="dsListaExpediente.Datos_generalesRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistaexpediente.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsListaExpediente.Datos_generalesDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistaexpediente.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsListaExpediente.Datos_generalesRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistaexpediente.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsListaExpediente.Datos_generalesRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistaexpediente.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>gAABAAAAAwAAAAJABAAAQAAAIAgCQBgAAAAAAAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistaexpediente.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dslistapacientes">
+    <Position X="1.25" Y="1" Width="3" />
+    <NestedTypes>
+      <Delegate Name="dslistapacientes.Vista_PacienesRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistapacientes.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dslistapacientes.Vista_PacienesDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistapacientes.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dslistapacientes.Vista_PacienesRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistapacientes.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dslistapacientes.Vista_PacienesRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistapacientes.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAwAAAAZABAAAQAQAAAgCQBggAAAAAAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistapacientes.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dslistapacientesTableAdapters.Vista_PacienesTableAdapter">
+    <Position X="1" Y="0.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dslistapacientes.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsnotasevolucion">
+    <Position X="1.25" Y="0.5" Width="3.25" />
+    <NestedTypes>
+      <Delegate Name="dsnotasevolucion.Notas_EvolucionRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsnotasevolucion.Notas_EvolucionDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsnotasevolucion.Notas_EvolucionRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsnotasevolucion.Notas_EvolucionRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucion.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAwAAAAJABAAIQAAAQAgCQDgAAAAAAAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucion.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsnotasevolucionsontulas">
+    <Position X="1" Y="0.75" Width="3" />
+    <NestedTypes>
+      <Delegate Name="dsnotasevolucionsontulas.Notas_EvolucionRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucionsontulas.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsnotasevolucionsontulas.Notas_EvolucionDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucionsontulas.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsnotasevolucionsontulas.Notas_EvolucionRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucionsontulas.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsnotasevolucionsontulas.Notas_EvolucionRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucionsontulas.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAwAAAAJABAAIQAAAQAgCQDgAAAAAAAEABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucionsontulas.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsnotasevolucionsontulasTableAdapters.Notas_EvolucionTableAdapter">
+    <Position X="1.75" Y="1" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsnotasevolucionsontulas.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsOrdenes_Pruebas_CutaenasTableAdapters.Vista_Ordenes_Pruebas_CutaneasTableAdapter">
+    <Position X="5.5" Y="0.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAGAAEAAAAAMAIAAAAAAAACAICAAAAAAAAAAABBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsordenes_pruebas_cutaenas.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsporvacuna">
+    <Position X="1.25" Y="0.75" Width="2.5" />
+    <NestedTypes>
+      <Delegate Name="dsporvacuna.Vista_Por_Frasco_VacunaRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsporvacuna.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Class Name="dsporvacuna.Vista_Por_Frasco_VacunaDataTable" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsporvacuna.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsporvacuna.Vista_Por_Frasco_VacunaRow" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsporvacuna.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="dsporvacuna.Vista_Por_Frasco_VacunaRowChangeEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsporvacuna.xsd.72cecc2a.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAACAAAAwAAAAJABAAAQAAAAAgCQBgAACAAAAEQBBA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsporvacuna.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="dsReceta_Medica" Collapsed="true">
+    <Position X="2.25" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAwAAAAJABCAAQAAAAAgCQBgAAACAAAEABFA=</HashCode>
+      <FileName>C:\Windows\Microsoft.NET\Framework\v4.0.30319\Temporary ASP.NET Files\clinicaalergica\88049c1b\5e3df9c0\Sources_App_Code\dsreceta_medica.xsd.72cecc2a.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

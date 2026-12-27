@@ -1,0 +1,304 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="masterclinicaexp.master.cs" Inherits="masterclinicaexp" EnableViewState="true" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <link rel="shortcut Icon" href="images/icon.ico" />
+    <title>Clinica de Alergia Web</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-15" />
+    <meta name="keywords" content="jquery, ajax, menu, desplegable, dropdown" />
+
+    <link href="css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link href="css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+    <link href="../css/csshorizontalmenu.css" rel="stylesheet" type="text/css" runat="server"/>    
+    <link href="../css/styleprincipal.css" rel="stylesheet" type="text/css" runat="server"/>
+        
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/csshorizontalmenu.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jquery-1.6.2.min.js") %>' ></script>
+    <script type="text/javascript" src='<%= Page.ResolveUrl("~/js/jsclinica.js") %>' ></script>    
+
+    <link rel="stylesheet" type="text/css" href="../css/tab.css" />
+              
+    <script type = "text/javascript">
+        function Confirma() {
+
+            if (confirm('Esta seguro de regresar al visor?')) {                
+                redireccionar();
+            }
+            function redireccionar() {
+                window.locationf = "expediente.aspx";
+            }
+        }
+    </script>
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div id="pagina">               
+        <div id="contenidoexp">            
+            <div id="preview">
+                <div id="nombre1">
+
+                    <table  cellpadding="0" cellspacing="0"  >
+                        <tr  >
+                            <td >
+                               <asp:Label ID="Label1" runat="server" Text="Nombre:" CssClass="labels"></asp:Label> 
+                            </td>
+                            <td>
+                                 <asp:TextBox ID="txt_nombreVisor" runat="server" ReadOnly="true" Width="260px" CssClass="textosvisor" ></asp:TextBox>
+                            </td>
+                            <td>
+                                <asp:Label ID="Label4" runat="server" Text="Sexo:" CssClass="labels"></asp:Label>
+                            </td>
+                             <td>
+                                <asp:TextBox ID="txt_sexoVisor" runat="server" ReadOnly="true" Width="95px" CssClass="textosvisor"></asp:TextBox>
+                            </td>
+                            <td> 
+                                 <asp:Label ID="Label8" runat="server" Text="Ingreso:" CssClass="labels"></asp:Label>   
+                            </td>
+                             <td>
+                                 <asp:TextBox ID="txt_ingresoVisor" runat="server" ReadOnly="true" Width="95px" CssClass="textosvisor"></asp:TextBox>
+                            </td> 
+                             <td rowspan="3" valign="middle">
+                              <asp:Label ID="Label7" runat="server" Text="Alergico a..." CssClass="labels"></asp:Label><br />                    
+                               <asp:TextBox ID="txt_alegicoVisor" runat="server" TextMode="MultiLine" 
+                                CssClass="Alergico" Height="70px" Width="350px" BackColor="#d8443a"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr >
+                            <td>
+                                <asp:Label ID="Label2" runat="server" Text="Padre:" CssClass="labels"></asp:Label> 
+                            </td>
+                            <td>
+                               <asp:TextBox ID="txt_padreVisor" runat="server" ReadOnly="true" Width="260px" CssClass="textosvisor"></asp:TextBox>
+                            </td>
+                            <td>
+                                <asp:Label ID="lblConsulta" runat="server" Text="Fecha Con:" CssClass="labels"  Width="100px"></asp:Label>   
+                            </td>
+                             <td>
+                                <asp:TextBox ID="txtFechaConsulta" runat="server" ReadOnly="true" Width="95px" CssClass="textoslower" ></asp:TextBox>
+                            </td>
+                            <td> <asp:Label ID="LblEdadConsulta" runat="server" Text="Edad Consul:" CssClass="labels"  Width="120px"> </asp:Label></td>
+                        <td>
+                                <asp:TextBox  ID="txtEdadConsulta" runat="server" ReadOnly="true" Width="105px" CssClass="textoslower"  ></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr >
+                            <td>
+                                 <asp:Label ID="Label3" runat="server" Text="Madre:  " CssClass="labels"></asp:Label>  
+                            </td>
+                            <td>
+                                <asp:TextBox ID="txt_madreVisor" runat="server" ReadOnly="true" Width="260px" CssClass="textosvisor"></asp:TextBox>
+                            </td>
+                            <td>
+                                <asp:Label ID="Label9" runat="server" Text="Fecha Nac.:" CssClass="labels"></asp:Label>  
+                            </td>
+                             <td>
+                                <asp:TextBox ID="txt_FechaNac" runat="server" ReadOnly="true" Width="95px" 
+                                     CssClass="textoslower" ></asp:TextBox>
+                            </td>
+                           <td>
+                                <asp:Label ID="Label5" runat="server" Text="Edad Actual:" CssClass="labels"  Width="120px"></asp:Label>  
+                            </td>
+                            <td>
+                                <asp:TextBox ID="txt_edadVisor" runat="server" ReadOnly="true" Width="105px" CssClass="textoslower" ></asp:TextBox>
+                            </td>
+                        </tr>
+                    </table>
+
+
+                 
+    
+                   
+            
+            </div>
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+
+            </asp:ContentPlaceHolder>
+        </div>                
+        <div id="menuconsulta">
+            <div class="horizontalcssmenu">
+                <ul id="cssmenu1">
+	                <li><a href="#">Archivo</a>
+    	                <ul>
+                            <li><asp:LinkButton ID="lbtn_nuevopaci" runat="server" onclick="lbtn_nuevopaci_Click">Nuevo Paciente</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_nuevaconsulta" runat="server" onclick="lbtn_nuevaconsulta_Click" OnClientClick="if(!confirm('Esta seguro que desea crear una nueva consulta?')){return false;};">Nueva Consulta</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_modificarexp" runat="server" onclick="lbtn_modificarexp_Click">Modificar Expediente</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_modiconsulta" runat="server" onclick="lbtn_modiconsulta_Click">Modificar Consulta</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_archivomuerto" runat="server" onclick="lbtn_archivomuerto_Click">Archivo Muerto</asp:LinkButton></li>                            
+                           
+                            <li><asp:LinkButton ID="lbtn_regresarvisor" runat="server" onclick="lbtn_regresarvisor_Click" OnClientClick="if(!confirm('Esta seguro que desea regresar al Visor')){return false;};">Regresar al Visor</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbimprimir" runat="server" OnClientClick="javascript:window.print();">Imprimir</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbsalir" runat="server" onclick="lbsalir_Click">Salir</asp:LinkButton></li>
+                        </ul>
+                    </li>            
+                    <li><a href="#">Reportes</a>
+    	                <ul >
+        	                <li><asp:HyperLink ID="HyperLink6" runat="server">Expedientes</asp:HyperLink>
+                               <ul id="submenu">
+                                        <li><asp:LinkButton ID="lbtn_ficheingreso" runat="server" onclick="lbtn_ficheingreso_Click">Ficha de Ingreso</asp:LinkButton></li>
+                                         <li><asp:LinkButton ID="lbtn_DocFirma" runat="server" onclick="lbtn_DocFirma_Click">Aviso/Consentimiento Firmados</asp:LinkButton></li>
+                                        
+                                        
+                                        <li><asp:LinkButton ID="lbtn_sintomasprinciales" runat="server" onclick="lbtn_sintomasprinciales_Click">Sintomas Principales /Evolución</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_atecendesheredofami" runat="server" onclick="lbtn_atecendesheredofami_Click">Antecedentes heredo familiares / Perinatales</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_carnetvaci" runat="server" onclick="lbtn_carnetvaci_Click">Carnet de vacunación</asp:LinkButton></li>
+                                       
+                                        <li><asp:LinkButton ID="lbtn_antecepatomedio" runat="server" onclick="lbtn_antecepatomedio_Click">Antecedentes patologicos / Medio ambiente</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_explofisica" runat="server" onclick="lbtn_explofisica_Click">Exploración Física</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_diagnostico" runat="server" onclick="lbtn_diagnostico_Click">Diagnostico</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_otrodiagnostico" runat="server" onclick="lbtn_otrodiagnostico_Click">Otro Diagnostico</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_resultadoexam" runat="server" onclick="lbtn_resultadoexam_Click">Resultado de examenes Laboratorio</asp:LinkButton></li>                   
+                                        <li><asp:LinkButton ID="LinkButton1" runat="server" onclick="lbtn_resultadoexamGabinete_Click">Resultado de examenes Gabinete</asp:LinkButton></li>   
+                                        <li><asp:LinkButton ID="LinkButton2" runat="server" onclick="lbtn_resultadoexamPulmonares_Click">Pruebas de Funcionamiento Pulmonar</asp:LinkButton></li>  
+
+                                        <li><asp:LinkButton ID="lbtn_resultadocuatenas" runat="server" onclick="lbtn_resultadocuatenas_Click">Resultado de pruebas cutaneas</asp:LinkButton></li>
+                                        <li><asp:LinkButton ID="lbtn_ordenespruebacut" runat="server" onclick="lbtn_ordenespruebacut_Click">Ordenes de pruebas cutaneas</asp:LinkButton></li>
+                                    </ul>
+                            </li>
+                            <li><asp:HyperLink ID="HyperLink7" runat="server">Consulta</asp:HyperLink>
+                                <ul id="submenu">
+                                    <li><asp:LinkButton ID="lbtn_consultaseleccionada" runat="server" onclick="lbtn_consultaseleccionada_Click">Consulta seleccionada</asp:LinkButton></li>                                    
+                                    <li><asp:LinkButton ID="lbtn_todoasconsultas" runat="server" onclick="lbtn_todoasconsultas_Click">Todas las consultas</asp:LinkButton></li>                                    
+                                    <li><asp:LinkButton ID="lbtn_resultadoexamenes" runat="server" onclick="lbtn_resultadoexamenes_Click">Resultado de examenes</asp:LinkButton></li>                                    
+                                </ul>
+                            </li>
+                            <li><asp:LinkButton ID="lbtn_asistenciaconsulta" runat="server" onclick="lbtn_asistenciaconsultas_Click">Asistencia a consulta</asp:LinkButton></li>
+                            <li><asp:LinkButton ID="lbtn_asistenciafrasco" runat="server" onclick="lbtn_asistenciafrascos_Click">Asistencia por frasco de vacuna</asp:LinkButton></li>                            
+                            
+                            
+                            <li><asp:LinkButton ID="lbtn_padiatrica" runat="server" onclick="lbtn_padiatrica_Click">Asistencia vacunas pediatrica</asp:LinkButton></li>
+                          
+                            <li><asp:LinkButton ID="lbtn_asistenciaporpruebacutaneas" runat="server" onclick="lbtn_asistenciaporpruebacutaneas_Click">Asistencia por pruebas cutaneas</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_asistenciaporinhaloterapia" runat="server" onclick="lbtn_asistenciaporinhaloterapia_Click">Asistencia por inhaloterapia</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_listatotaldepacientes" runat="server" onclick="lbtn_listatotaldepacientes_Click">Lista total de pacientes</asp:LinkButton></li>                            
+                            
+                           
+                            <li><asp:LinkButton ID="lbtn_repdirecciones" runat="server" onclick="lbtn_repdirecciones_Click">Lista pacientes y direcciones</asp:LinkButton></li>
+                                    
+                        </ul>
+                    </li>
+                    <li><a href="#">Catálogos</a>
+                        <ul >
+                          <li><asp:HyperLink ID="hl_cattipospacientes" runat="server" NavigateUrl="~/catalogos/cattipopaciente.aspx">Tipos de pacientes</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catpruebacut" runat="server" NavigateUrl="~/catalogos/catpruebascutaneas.aspx">Pruebas cutaneas</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catdiagpricipales" runat="server" NavigateUrl="~/catalogos/catdiagprincipal.aspx">Diagnosticos principales</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catdiagconsultas" runat="server" NavigateUrl="~/catalogos/catdiagconsulta.aspx">Diagnosticos de consultas</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catmedicamentos" runat="server" NavigateUrl="~/catalogos/catmedicamentos.aspx">Medicamentos</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hl_catexamenes" runat="server" NavigateUrl="~/catalogos/catexamenes.aspx">Examenes</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_catgruposexamenes" runat="server" NavigateUrl="~/catalogos/catgrupoexamenes.aspx">Grupos de examenes</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_catlabclinicos" runat="server" NavigateUrl="~/catalogos/catlabclinicos.aspx">Laboratorios clinicos</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="lb_cuentas" runat="server" NavigateUrl="~/catalogos/catusuarios.aspx">Cuentas de usuarios</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_enviarmuerto" runat="server" NavigateUrl="~/catalogos/archivomuertomasivo.aspx">Enviar a archivo muerto</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_pacientes" runat="server" NavigateUrl="~/catalogos/catpacientes.aspx">Catálogo de Pacientes</asp:HyperLink></li>
+                           <li><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/catalogos/catVacunas.aspx">Catálogo de Vacunas</asp:HyperLink></li>
+                            
+                        </ul>
+                    </li>
+                    <li><a href="#">Herramientas</a>
+                        <ul >
+                             <li><asp:LinkButton ID="lbtn_graficador" runat="server" onclick="lbtn_graficador_Click" >Graficador</asp:LinkButton></li>
+                                <li><asp:HyperLink ID="hp_cambiocontra" runat="server" NavigateUrl="~/catalogos/cuentausuario.aspx">Cambio de contraseña</asp:HyperLink></li>    
+                                <li><asp:HyperLink ID="hp_permisos" runat="server" NavigateUrl="~/catalogos/catalogobtns.aspx">Permisos de Usuario</asp:HyperLink></li> 
+                                <li><asp:HyperLink ID="hp_usuarios" runat="server" NavigateUrl="~/catalogos/catusuarios.aspx">Admin. Usuario</asp:HyperLink></li>                        
+                       
+                        </ul>
+                    </li>
+                    <li><a href="#">Ventanas</a>
+                        <ul >
+                            <li><asp:LinkButton ID="lbtn_vfichaingreso" runat="server" onclick="lbtn_vfichaingreso_Click">Ficha de ingreso</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vsintomasprinci" runat="server" onclick="lbtn_vsintomasprinci_Click">Sintomas principales / evolución</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vanteceheredo" runat="server" onclick="lbtn_vanteceheredo_Click">Antecedentes heredo familiares / perinatales</asp:LinkButton></li>                                    
+                            <li><asp:LinkButton ID="lbtn_vcarnetvacuna" runat="server" onclick="lbtn_vcarnetvacuna_Click">Carnet de vacunación</asp:LinkButton></li>                                
+                            <li><asp:LinkButton ID="lbtn_vantecepato" runat="server" onclick="lbtn_vantecepato_Click">Antecedentes patologicos / medio ambiente</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vexplofisica" runat="server" onclick="lbtn_vexplofisica_Click">Exploración Física</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vdiagnosotico" runat="server" onclick="lbtn_vdiagnosotico_Click">Diagnostico</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vresultadoexa" runat="server" onclick="lbtn_vresultadoexa_Click">Resultado de examenes</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vpruebacutaneas" runat="server" onclick="lbtn_vpruebacutaneas_Click">Pruebas cutaneas</asp:LinkButton></li>                            
+                            <li><asp:LinkButton ID="lbtn_vconsultas" runat="server" onclick="lbtn_vconsultas_Click">Consultas</asp:LinkButton></li>                            
+                        </ul>
+                    </li>
+                    <li><a href="#">Ayuda</a>
+                        <ul >
+                            <%--<li><asp:HyperLink ID="HyperLink52" runat="server" NavigateUrl="#">Contenido</asp:HyperLink></li>    
+                            <li><asp:HyperLink ID="HyperLink53" runat="server" NavigateUrl="#">Indice</asp:HyperLink></li>    --%><%--<li><asp:HyperLink ID="HyperLink54" runat="server" NavigateUrl="#">Generador de busqueda</asp:HyperLink></li>    --%>
+                            <li><asp:HyperLink ID="HyperLink55" runat="server" NavigateUrl="~/ingresodepaciente.aspx">Modulo de recepción</asp:HyperLink></li>    
+                            <li><asp:HyperLink ID="HyperLink56" runat="server" NavigateUrl="~/acercade.aspx">Acerca de...</asp:HyperLink></li>                        
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div id="bievenida">
+                <%--<asp:Label ID="lbbienvanido" runat="server" Text="Bievenid@:"></asp:Label>--%>
+                <asp:Label ID="lbsecion" runat="server" Font-Bold="True"></asp:Label>
+                 <asp:LinkButton ID="lbtncerrasecion" runat="server" onclick="lbtncerrasecion_Click" OnClientClick="if(!confirm('Esta seguro que desea cerrar Sessión?')){return false;};" ><img alt="" src="images/logout.png" style="height: 18px; width: 18px" /></asp:LinkButton>
+
+            </div>
+        </div>
+        <div id="barralateral">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder2" runat="server">
+
+            </asp:ContentPlaceHolder>
+            
+            <asp:ImageButton ID="ibtn_visor" runat="server" Width="40px" CssClass="ibuton" 
+                ImageUrl="~/images/visor.png" ToolTip="Regresar al visor" onclick="ibtn_visor_Click" 
+                /> <%--onclick="ibtn_visor_Click" --%>
+            <br /><br />
+            <asp:ImageButton ID="ibtn_ficheingreso" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/ficha.png" ToolTip="Ficha de ingreso" 
+                onclick="ibtn_ficheingreso_Click"  />            
+            <asp:ImageButton ID="ibtn_cintomaprin" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/sintomas.png" 
+                ToolTip="Sintomas principales / Evolución" onclick="ibtn_cintomaprin_Click"/>
+            <asp:ImageButton ID="ibtn_antecedentes" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/antecedentes.png" ToolTip="Antecedentes" 
+                onclick="ibtn_antecedentes_Click"/>
+            <asp:ImageButton ID="ibtn_carnetvacunas" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/carnetvacunas.png" 
+                ToolTip="Carnet de Vacunación" onclick="ibtn_carnetvacunas_Click"/>
+            <asp:ImageButton ID="ibtn_antecedentespato" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/ambiente.png" 
+                ToolTip="Antecedentes patologicos / Medio ambientes" 
+                onclick="ibtn_antecedentespato_Click"/>
+            <asp:ImageButton ID="ibtn_exporacionfisica" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/expfisica.png" 
+                ToolTip="Exploración Física" onclick="ibtn_exporacionfisica_Click"/>
+            <asp:ImageButton ID="ibtn_diagnosticoprin" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/diagnostic.png" 
+                ToolTip="Diagnostico principal" onclick="ibtn_diagnosticoprin_Click"/>
+            <asp:ImageButton ID="ibtn_resultadoexamen" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/pruebas.png" 
+                ToolTip="Resultado de examenes" onclick="ibtn_resultadoexamen_Click"/>
+            <asp:ImageButton ID="ibtn_pruebascut" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/nuevavacuna.png" ToolTip="Pruebas cutaneas" 
+                onclick="ibtn_pruebascut_Click"/>
+            <asp:ImageButton ID="ibtn_costoconsulta" runat="server" Width="40px" 
+                CssClass="ibuton" ImageUrl="~/images/consulta.png" ToolTip="Consulta" 
+                onclick="ibtn_costoconsulta_Click"/>            
+        </div>
+        <div id="piepagina" align="center">
+             <table width="100%"><tr>
+             <td  width="30%">
+              <asp:Label runat="server" id="lb_error" Text="" ForeColor="Red"></asp:Label>
+             
+            </td>
+             <td width="36%">
+            Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER.
+            </td>
+            <td width="33%">
+             <asp:Label ID="fechaactual" runat="server" Font-Size="Medium"></asp:Label>    
+            </td>
+            </tr></table>
+        </div>
+     
+    </div>    
+    </div> 
+    </form>
+</body>
+</html>
+
