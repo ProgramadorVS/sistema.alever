@@ -106,7 +106,7 @@
             </td>
              <td width="36%">
                  <asp:Label ID="Label1" runat="server" Font-Size="8pt" 
-                     Text="Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER."></asp:Label>
+                     Text="Derechos Reservados (c) 2027 Sistema Clinica 3 ALEVER."></asp:Label>
             
             </td>
             <td width="33%">

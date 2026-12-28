@@ -215,7 +215,7 @@
            
             </td>
              <td width="36%">
-            Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER.
+            Derechos Reservados (c) 2027 Sistema Clinica 3 ALEVER.
             </td>
             <td width="33%">
              <asp:Label ID="fechaactual" runat="server" Font-Size="Medium"></asp:Label>    

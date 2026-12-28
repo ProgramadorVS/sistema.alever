@@ -25,7 +25,7 @@
     <script type = "text/javascript">
         function Confirma() {
 
-            if (confirm('Esta seguro de regresar al visor?')) {                
+            if (confirm('Esta seguro de regresar al visor?')) {
                 redireccionar();
             }
             function redireccionar() {
@@ -197,12 +197,13 @@
                                 <li><asp:HyperLink ID="hl_enviarmuerto" runat="server" NavigateUrl="~/catalogos/archivomuertomasivo.aspx">Enviar a archivo muerto</asp:HyperLink></li>
                                 <li><asp:HyperLink ID="hl_pacientes" runat="server" NavigateUrl="~/catalogos/catpacientes.aspx">Catálogo de Pacientes</asp:HyperLink></li>
                            <li><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/catalogos/catVacunas.aspx">Catálogo de Vacunas</asp:HyperLink></li>
-                            
+                                <li><asp:HyperLink ID="hl_catcontroltemp" runat="server" NavigateUrl="~/catalogos/catControlTemperatura.aspx">Cat&aacute;logos de Refrigeradores</asp:HyperLink></li>
                         </ul>
                     </li>
                     <li><a href="#">Herramientas</a>
                         <ul >
                              <li><asp:LinkButton ID="lbtn_graficador" runat="server" onclick="lbtn_graficador_Click" >Graficador</asp:LinkButton></li>
+                                <li><asp:HyperLink ID="hl_controltemp" runat="server" NavigateUrl="~/ControlTemperatura.aspx">Control de Temperatura</asp:HyperLink></li>
                                 <li><asp:HyperLink ID="hp_cambiocontra" runat="server" NavigateUrl="~/catalogos/cuentausuario.aspx">Cambio de contraseña</asp:HyperLink></li>    
                                 <li><asp:HyperLink ID="hp_permisos" runat="server" NavigateUrl="~/catalogos/catalogobtns.aspx">Permisos de Usuario</asp:HyperLink></li> 
                                 <li><asp:HyperLink ID="hp_usuarios" runat="server" NavigateUrl="~/catalogos/catusuarios.aspx">Admin. Usuario</asp:HyperLink></li>                        
@@ -288,7 +289,7 @@
              
             </td>
              <td width="36%">
-            Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER.
+            Derechos Reservados (c) 2027 Sistema Clinica 3 ALEVER.
             </td>
             <td width="33%">
              <asp:Label ID="fechaactual" runat="server" Font-Size="Medium"></asp:Label>    
@@ -301,4 +302,3 @@
     </form>
 </body>
 </html>
-

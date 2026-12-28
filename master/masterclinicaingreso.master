@@ -39,6 +39,37 @@
 
         </asp:ContentPlaceHolder>
         <asp:ContentPlaceHolder id="ContentPlaceHolder2" runat="server">
+            <div id="menu">
+                <div class="horizontalcssmenu">
+                    <ul id="cssmenu1">
+                        <li><a href="#">Archivo</a>
+                            <ul>
+                                <li><asp:HyperLink ID="hl_rec_ingresopac" runat="server" NavigateUrl="~/ingresodepaciente.aspx">Ingreso de Pacientes</asp:HyperLink></li>
+                                <li><asp:LinkButton ID="lbtn_rec_salir" runat="server" OnClick="lbtn_rec_salir_Click" OnClientClick="if(!confirm('Esta seguro que desea cerrar Sesi\u00f3n?')){return false;};">Salir</asp:LinkButton></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Reportes</a>
+                            <ul>
+                                <li><asp:HyperLink ID="hl_rec_archmuerto" runat="server" NavigateUrl="~/reportes/reportes/reparchivomuertoing.aspx" Target="_blank">Lista pacientes en archivo muerto</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_rec_compvacuna" runat="server" NavigateUrl="~/reportes/repcomposicion.aspx" Target="_blank">Visualizar Composici&oacute;n Vacuna</asp:HyperLink></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Refrigeradores</a>
+                            <ul>
+                                <li><asp:HyperLink ID="hl_rec_controltemp_m" runat="server" NavigateUrl="~/ControlTemperatura.aspx">Control de Temperatura</asp:HyperLink></li>
+                                <li><asp:HyperLink ID="hl_rec_catcontroltemp_m" runat="server" NavigateUrl="~/catalogos/catControlTemperatura.aspx">Cat&aacute;logos de Refrigeradores</asp:HyperLink></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div id="bievenida">
+                    <asp:Label ID="lbbienvenido_rec" runat="server" Text="Bienvenid@:"></asp:Label>
+                    <asp:Label ID="lbsecion_rec" runat="server" Font-Bold="True"></asp:Label>
+                    <asp:LinkButton ID="lbtn_rec_logout" runat="server" OnClick="lbtn_rec_salir_Click" OnClientClick="if(!confirm('Esta seguro que desea cerrar Sesi\u00f3n?')){return false;};">
+                        <img alt="" src='<%= Page.ResolveUrl("~/images/logout.png") %>' style="height: 18px; width: 18px" />
+                    </asp:LinkButton>
+                </div>
+            </div>
         </asp:ContentPlaceHolder>
           <div id="piepagina">
       <table width="100%"><tr>
@@ -46,7 +77,7 @@
            
             </td>
              <td width="36%">
-            Derechos Reservados (c) 2024 Sistema Clinica 3 ALEVER.
+            Derechos Reservados (c) 2027 Sistema Clinica 3 ALEVER.
             </td>
             <td width="33%">
              <asp:Label ID="fechaactual" runat="server" Font-Size="Medium"></asp:Label>    
@@ -57,4 +88,3 @@
     </form>
 </body>
 </html>
-

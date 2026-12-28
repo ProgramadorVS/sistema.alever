@@ -1354,12 +1354,13 @@
             <div>
                 <div id="lateralcuello">            
                     <asp:Label ID="Label1" runat="server" Text="Lateral de cuello"></asp:Label><br />
-                    <asp:RadioButtonList ID="rbllateralcuello" runat="server" AutoPostBack="true" OnSelectedIndexChanged="rbllateralcuello_IndexChanged">
+                    <asp:RadioButtonList ID="rbllateralcuello" runat="server" AutoPostBack="True" 
+                        OnSelectedIndexChanged="rbllateralcuello_IndexChanged">
                         <asp:ListItem Value="1">Normal</asp:ListItem>
                         <asp:ListItem Value="2">Adenoiditi</asp:ListItem>
                     </asp:RadioButtonList>
-                    <asp:CheckBox ID="cbobstructiva" runat="server" Text="Obstructiva" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbnoobstructiva" runat="server" Text="No obstructiva" TextAlign="Right"/><br />
+                    <asp:CheckBox ID="cbobstructiva" runat="server" Text="Obstructiva"/><br />
+                    <asp:CheckBox ID="cbnoobstructiva" runat="server" Text="No obstructiva"/><br />
                 </div>
                 <div id="senosparanasales">            
                     <asp:Label ID="Label2" runat="server" Text="TAC-Senos paranasales"></asp:Label><br />
@@ -1373,13 +1374,6 @@
                         <asp:ListItem>Desviasion septal</asp:ListItem>
                         <asp:ListItem>Otros</asp:ListItem>
                     </asp:CheckBoxList>        
-                    <%--<asp:CheckBox ID="cbsenosnotiene" runat="server" Text="No tiene" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbsenoscmto" runat="server" Text="Cmto. de cornetes" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbsenosvelados" runat="server" Text="Senos velados" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbsenosquistes" runat="server" Text="Quiste" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbsenospolpos" runat="server" Text="Pólipos" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbsenosdesvisionseptal" runat="server" Text="Desviasion septal" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbsenosotros" runat="server" Text="Otros" TextAlign="Right"/><br />--%>
                     <asp:TextBox ID="txt_otrossenospara" runat="server" TextMode="MultiLine" Height="50px" Width="120px" CssClass="textos"></asp:TextBox>
                 </div>
                 <div id="toraxresult">            
@@ -1396,18 +1390,10 @@
                         <asp:ListItem>Cardiomegalia</asp:ListItem>
                         <asp:ListItem>Abm. art. pulmonar</asp:ListItem>
                     </asp:CheckBoxList>
-                    <%--<asp:CheckBox ID="cbtoraxnoral" runat="server" Text="Normal" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxsobre" runat="server" Text="Sobredistencion" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxbron" runat="server" Text="Bronquites" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxneumonia" runat="server" Text="Neumonía" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxcuerpo" runat="server" Text="Cuerpo extraño" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxderrame" runat="server" Text="Derrame" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxacte" runat="server" Text="Atelectasia" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxcardio" runat="server" Text="Cardiomegalia" TextAlign="Right"/><br />
-                    <asp:CheckBox ID="cbtoraxabm" runat="server" Text="Abm. art. pulmonar" TextAlign="Right"/><br />--%>
                 </div>
                 <div id="otrosestudios">
-                    <asp:CheckBox ID="cbgabineteotros" runat="server" Text="Otros estudios" TextAlign="Right"  AutoPostBack="True" oncheckedchanged="cbgabineteotros_CheckedChanged"/><br />
+                    <asp:CheckBox ID="cbgabineteotros" runat="server" Text="Otros estudios"  
+                        AutoPostBack="True" oncheckedchanged="cbgabineteotros_CheckedChanged"/><br />
                     <asp:TextBox ID="txtgabineteotros" runat="server" TextMode="MultiLine" Height="100px" Width="400px" CssClass="textos"></asp:TextBox>
                 </div>
             </div>

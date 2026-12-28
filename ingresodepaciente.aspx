@@ -5,7 +5,7 @@
     <script language="JavaScript" type="text/jscript">
         function show() {
             document.write("<head runat='server'></head>");
-        }        
+        }
     </script>
     <script language="JavaScript" type="text/jscript">
         function calendarShown(sender, args) {
@@ -25,7 +25,7 @@
             var f = new Date();
             var folio = '';
             var nombre = '';
-            
+
             var impreso = document.getElementById('<%= chkImpreso.ClientID %>');
             var frasco = document.getElementById('<%= text_frasco.ClientID %>');
             
@@ -70,11 +70,11 @@
        
       <script language="JavaScript" type="text/jscript">
 
-        function ValidNum(e) {
-            var tecla = document.all ? tecla = e.keyCode : tecla = e.which;
-            return ((tecla > 47 && tecla < 58) || tecla == 08 || tecla == 46 || tecla == 009 tecla == 9);
-        }
-    </script>
+          function ValidNum(e) {
+              var tecla = document.all ? tecla = e.keyCode : tecla = e.which;
+              return ((tecla > 47 && tecla < 58) || tecla == 08 || tecla == 46 || tecla == 009 tecla == 9);
+          }
+      </script>
 
 </asp:Content>
 
@@ -742,7 +742,13 @@ WHERE        (Tbl__TiposUsuarios.esRecepcion = 0)">
           
                    
                 </ul>
-            </li> 
+            </li>
+            <li><a href="#">Refrigeradores</a>
+                <ul>
+                    <li><asp:HyperLink ID="hl_rec_controltemp" runat="server" NavigateUrl="~/ControlTemperatura.aspx">Control de Temperatura</asp:HyperLink></li>
+                    <li><asp:HyperLink ID="hl_rec_catcontroltemp" runat="server" NavigateUrl="~/catalogos/catControlTemperatura.aspx">Catálogos de Refrigeradores</asp:HyperLink></li>
+                </ul>
+            </li>
         </ul>
         </div>
         <div id="bievenida">

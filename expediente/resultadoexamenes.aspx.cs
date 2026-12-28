@@ -438,6 +438,183 @@ public partial class resultadoexamenes : System.Web.UI.Page
     {
         try
         {
+            // Parseo seguro de la fecha
+            DateTime xfechacaptura = DateTime.Parse(this.txtFechaCaptura.Text);
+            string edadactual = this.txtEdadCaptura.Text;
+
+            string consulta = "";
+            string Bhemoglobina = getStringVacio(txthemoglobina1.Text);
+            string Bhemoglobina1 = txthemoglobina2.Text;
+            string Bleucositos = getStringVacio(txtleocusitos1.Text);
+            string Bleucositos1 = txtleocusitos2.Text;
+            string Beoscinofilos = getStringVacio(txtEoscinofilos1.Text);
+            string Beoscinofilos1 = txtEoscinofilos2.Text;
+            string Bneutros = getStringVacio(txtNeuros1.Text);
+            string Bneutros1 = txtNeuros2.Text;
+
+            string vitaminad = getStringVacio(txtVitaminaD.Text);
+            string vitaminad2 = txtVitaminaD2.Text;
+
+            string Botras_alteraciones = regresabit(cbOtrasalteraciones.Checked);
+            string Botras_alteraciones1 = txtOtrasalteraciones.Text;
+
+            string Cno_tiene = regresabit(cblCopros.Items[0].Selected);
+            string Cascaris = regresabit(cblCopros.Items[1].Selected);
+            string Ctricocefalos = regresabit(cblCopros.Items[2].Selected);
+            string Camibas = regresabit(cblCopros.Items[3].Selected);
+            string Cguiardia = regresabit(cblCopros.Items[4].Selected);
+            string Cuncinaria = regresabit(cblCopros.Items[5].Selected);
+            string Cotros = regresabit(cblCopros.Items[6].Selected);
+            string Cotros1 = txtcomprootro.Text;
+
+            string Enormal = regresabit(cblEGO.Items[0].Selected);
+            string Einfeccion = regresabit(cblEGO.Items[1].Selected);
+            string Eeritrocituria = regresabit(cblEGO.Items[2].Selected);
+            string Ealbuminaria = regresabit(cblEGO.Items[3].Selected);
+            string Eotro = regresabit(cblEGO.Items[4].Selected);
+            string Eotro1 = cbegotro.Text;
+
+            string CitologiaNasal = ddlCitologianasal.SelectedValue;
+
+            string Lige = getStringVacio(txtIGEserica1.Text);
+            string Lige1 = txtIGEserica2.Text;
+            string Liga = getStringVacio(txtIGA.Text);
+            string Liga1 = txtIGA1.Text;
+            string Ligm = getStringVacio(txtIGM1.Text);
+            string Ligm1 = txtIGM2.Text;
+            string Ligg = getStringVacio(txtIGG1.Text);
+            string Ligg1 = txtIGG2.Text;
+            string Lsubtipos = getStringVacio(txtSubtipos.Text);
+            string Lnotas_igg = getStringVacio(txtNotasIGG.Text);
+
+            string Rnegativas = "0";
+            string Rpositivas = "0";
+
+            if (rblreaccionfebriles.SelectedValue == "1")
+            {
+                Rnegativas = "1";
+            }
+            if (rblreaccionfebriles.SelectedValue == "2")
+            {
+                Rpositivas = "1";
+            }
+
+            string Rotros = txt_sintomas.Text;
+
+            string Lphadiatop = regresabit(cbphadiatop.Checked);
+            string Lfx5 = regresabit(cbfx5.Checked);
+
+            string Lotros_estudios = regresabit(cbotrosstudiosexa.Checked);
+            string Lotros_estudios1 = txtotrosresultadosexa.Text;
+
+            string Linmunotext = this.inmunotext.Text;
+
+            consulta = " INSERT INTO Resultados_ExamenesLaboratorios " +
+                        " (Expediente " +
+                        " ,Bhemoglobina " +
+                        " ,Bhemoglobina1 " +
+                        " ,Bleucositos " +
+                        " ,Bleucositos1 " +
+                        " ,Beoscinofilos " +
+                        " ,Beoscinofilos1 " +
+                        " ,Bneutros " +
+                        " ,Bneutros1 " +
+                        " ,Botras_alteraciones " +
+                        " ,Botras_alteraciones1 " +
+                        " ,Cno_tiene " +
+                        " ,Cascaris " +
+                        " ,Ctricocefalos " +
+                        " ,Camibas " +
+                        " ,Cguiardia " +
+                        " ,Cuncinaria " +
+                        " ,Cotros " +
+                        " ,Cotros1 " +
+                        " ,Enormal " +
+                        " ,Einfeccion " +
+                        " ,Eeritrocituria " +
+                        " ,Ealbuminaria " +
+                        " ,Eotro " +
+                        " ,Eotro1 " +
+                        " ,CitologiaNasal " +
+                        " ,Lige " +
+                        " ,Lige1 " +
+                        " ,Liga " +
+                        " ,Liga1 " +
+                        " ,Ligm " +
+                        " ,Ligm1 " +
+                        " ,Ligg " +
+                        " ,Ligg1 " +
+                        " ,Lsubtipos " +
+                        " ,Lnotas_igg " +
+                        " ,Rnegativas " +
+                        " ,Rpositivas " +
+                        " ,Rotros " +
+                        " ,Lotros_estudios " +
+                        " ,Lotros_estudios1 " +
+                        " ,FechaCaptura,phadiatop,fx5,inmunotext,edadactual,vitaminad,vitaminad2) " +
+                        " VALUES " +
+                        "(" + expediente + " " +
+                        "," + Bhemoglobina + " " +
+                        ",'" + Bhemoglobina1 + "' " +
+                        "," + Bleucositos + " " +
+                        ",'" + Bleucositos1 + "' " +
+                        "," + Beoscinofilos + " " +
+                        ",'" + Beoscinofilos1 + "' " +
+                        "," + Bneutros + " " +
+                        ",'" + Bneutros1 + "' " +
+                        "," + Botras_alteraciones + " " +
+                        ",'" + Botras_alteraciones1 + "' " +
+                        "," + Cno_tiene + " " +
+                        "," + Cascaris + " " +
+                        "," + Ctricocefalos + " " +
+                        "," + Camibas + " " +
+                        "," + Cguiardia + " " +
+                        "," + Cuncinaria + " " +
+                        "," + Cotros + " " +
+                        ",'" + Cotros1 + "' " +
+                        "," + Enormal + " " +
+                        "," + Einfeccion + " " +
+                        "," + Eeritrocituria + " " +
+                        "," + Ealbuminaria + " " +
+                        "," + Eotro + " " +
+                        ",'" + Eotro1 + "' " +
+                        "," + CitologiaNasal + " " +
+                        "," + Lige + " " +
+                        ",'" + Lige1 + "' " +
+                        "," + Liga + " " +
+                        ",'" + Liga1 + "' " +
+                        "," + Ligm + " " +
+                        ",'" + Ligm1 + "' " +
+                        "," + Ligg + " " +
+                        ",'" + Ligg1 + "' " +
+                        ",'" + Lsubtipos + "' " +
+                        ",'" + Lnotas_igg + "' " +
+                        "," + Rnegativas + " " +
+                        "," + Rpositivas + " " +
+                        ",'" + Rotros + "' " +
+                        "," + Lotros_estudios + " " +
+                        ",'" + Lotros_estudios1 + "' " +
+                        ",'" + xfechacaptura.ToString("yyyy-MM-dd") + "' " +
+                        "," + Lphadiatop + " " +
+                        "," + Lfx5 + " " +
+                        ",'" + Linmunotext + "' " +
+                        ",'" + edadactual + "'" +
+                        "," + vitaminad + " " +
+                        ",'" + vitaminad2 + "' " +
+                        ") ";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+    public void guardarResultadoLaboratoriosOLD(string expediente)
+    {
+        try
+        {
             DateTime xfechacaptura = DateTime.Parse(this.txtFechaCaptura.Text);
             string edadactual = this.txtEdadCaptura.Text;
             
@@ -620,6 +797,115 @@ public partial class resultadoexamenes : System.Web.UI.Page
     {
         try
         {
+            DateTime xfechacaptura = DateTime.Parse(this.txtFechaCapturaGabinete.Text);
+            string edadactual = this.txtEdadCapturaGabinete.Text;
+
+            string consulta = "";
+
+            int Lanormal = 0;
+            int Laadenoiditis = 0;
+            string Laobstructiva = "0";
+            string Lano_obstrutiva = "0";
+
+            if (rbllateralcuello.SelectedValue == "1")
+            {
+                Lanormal = 1;
+            }
+            if (rbllateralcuello.SelectedValue == "2")
+            {
+                Laadenoiditis = 1;
+                Laobstructiva = regresabit(cbobstructiva.Checked);
+                Lano_obstrutiva = regresabit(cbnoobstructiva.Checked);
+            }
+
+            string Sno_tiene = regresabit(cbl_senosparan.Items[0].Selected);
+            string Scmto_de_cornetes = regresabit(cbl_senosparan.Items[1].Selected);
+            string Ssenos_velados = regresabit(cbl_senosparan.Items[2].Selected);
+            string Squiste = regresabit(cbl_senosparan.Items[3].Selected);
+            string Spolipos = regresabit(cbl_senosparan.Items[4].Selected);
+            string Sdesviacion_septal = regresabit(cbl_senosparan.Items[5].Selected);
+            string Sotros = regresabit(cbl_senosparan.Items[6].Selected);
+            string Sotros1 = txt_otrossenospara.Text;
+
+            string Tnormal = regresabit(cbl_torax.Items[0].Selected);
+            string Tsobredistencion = regresabit(cbl_torax.Items[1].Selected);
+            string Tbronquitis = regresabit(cbl_torax.Items[2].Selected);
+            string Tneumonia = regresabit(cbl_torax.Items[3].Selected);
+            string Tcuerpo_extraño = regresabit(cbl_torax.Items[4].Selected);
+            string Tderrame = regresabit(cbl_torax.Items[5].Selected);
+            string Tatelectasia = regresabit(cbl_torax.Items[6].Selected);
+            string Tcardiomegalia = regresabit(cbl_torax.Items[7].Selected);
+            string Tpulmonar = regresabit(cbl_torax.Items[8].Selected);
+
+            string Gotros_estudios = regresabit(cbgabineteotros.Checked);
+            string Gotros_estudios1 = txtgabineteotros.Text;
+
+            consulta = " INSERT INTO Resultados_Examenes " +
+                        " (Expediente " +
+                        " ,Lanormal " +
+                        " ,Laadenoiditis " +
+                        " ,Laobstructiva " +
+                        " ,Lano_obstrutiva " +
+                        " ,Sno_tiene " +
+                        " ,Scmto_de_cornetes " +
+                        " ,Ssenos_velados " +
+                        " ,Squiste " +
+                        " ,Spolipos " +
+                        " ,Sdesviacion_septal " +
+                        " ,Sotros " +
+                        " ,Sotros1 " +
+                        " ,Tnormal " +
+                        " ,Tsobredistencion " +
+                        " ,Tbronquitis " +
+                        " ,Tneumonia " +
+                        " ,Tcuerpo_extraño " +
+                        " ,Tderrame " +
+                        " ,Tatelectasia " +
+                        " ,Tcardiomegalia " +
+                        " ,Tpulmonar " +
+                        " ,Gotros_estudios " +
+                        " ,Gotros_estudios1 " +
+                        " ,FechaCaptura,edadactual) " +
+                        " VALUES " +
+                        "(" + expediente + " " +
+                        "," + Lanormal + " " +
+                        "," + Laadenoiditis + " " +
+                        "," + Laobstructiva + " " +
+                        "," + Lano_obstrutiva + " " +
+                        "," + Sno_tiene + " " +
+                        "," + Scmto_de_cornetes + " " +
+                        "," + Ssenos_velados + " " +
+                        "," + Squiste + " " +
+                        "," + Spolipos + " " +
+                        "," + Sdesviacion_septal + " " +
+                        "," + Sotros + " " +
+                        ",'" + Sotros1 + "' " +
+                        "," + Tnormal + " " +
+                        "," + Tsobredistencion + " " +
+                        "," + Tbronquitis + " " +
+                        "," + Tneumonia + " " +
+                        "," + Tcuerpo_extraño + " " +
+                        "," + Tderrame + " " +
+                        "," + Tatelectasia + " " +
+                        "," + Tcardiomegalia + " " +
+                        "," + Tpulmonar + " " +
+                        "," + Gotros_estudios + " " +
+                        ",'" + Gotros_estudios1 + "' " +
+                        ",'" + xfechacaptura.ToString("yyyy-MM-dd") + "'" +
+                        ",'" + edadactual + "') ";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+    public void guardarResultadoexamenesOLD(string expediente)
+    {
+        try
+        {
 
             DateTime xfechacaptura = DateTime.Parse(this.txtFechaCapturaGabinete.Text);
             string edadactual = this.txtEdadCapturaGabinete.Text;
@@ -733,7 +1019,146 @@ public partial class resultadoexamenes : System.Web.UI.Page
         }
     }
 
+
     public void guardarResultadoFuncionPulmonar(string expediente)
+    {
+        try
+        {
+            string consulta = "";
+
+            DateTime xfechacaptura = DateTime.Parse(this.txtfecha.Text);
+            string edadactual = this.txtEdadCapturaFuncion.Text;
+            string feno = "0";
+
+            if (txtfeno.Text != "")
+            {
+                feno = txtfeno.Text;
+            }
+
+            string saturacion_02 = "0"; if (txt_saturaciono2.Text != "0" && txt_saturaciono2.Text != "") { saturacion_02 = txt_saturaciono2.Text; }
+            string saturacion_CO = "0"; if (txt_saturacionoCo.Text != "0" && txt_saturacionoCo.Text != "") { saturacion_CO = txt_saturacionoCo.Text; }
+
+            //pre
+            //lts
+            string P_fvc = "0"; if (txtFVC.Text != "0" && txtFVC.Text != "") { P_fvc = txtFVC.Text; }
+            string P_fve1 = "0"; if (txtFVE1.Text != "0" && txtFVE1.Text != "") { P_fve1 = txtFVE1.Text; }
+            string P_fv3 = "0"; if (txtFV3.Text != "0" && txtFV3.Text != "") { P_fv3 = txtFV3.Text; }
+            string P_fef50 = "0"; if (txtFEF.Text != "0" && txtFEF.Text != "") { P_fef50 = txtFEF.Text; }
+            string P_fv1_fvc = "0"; if (txtpreFV1FVC.Text != "0" && txtpreFV1FVC.Text != "") { P_fv1_fvc = txtpreFV1FVC.Text; }
+
+            //%
+            string P_fvcp = "0"; if (txtFVCp.Text != "0" && txtFVCp.Text != "") { P_fvcp = txtFVCp.Text; }
+            string P_fve1p = "0"; if (txtFVE1p.Text != "0" && txtFVE1p.Text != "") { P_fve1p = txtFVE1p.Text; }
+            string P_fv3p = "0"; if (txtFV3p.Text != "0" && txtFV3p.Text != "") { P_fv3p = txtFV3p.Text; }
+            string P_fef50p = "0"; if (txtFEFp.Text != "0" && txtFEFp.Text != "") { P_fef50p = txtFEFp.Text; }
+            string P_fv1_fvcp = "0";
+
+            //pos
+            //lts 
+            string Po_fvc = "0"; if (txtposFVC.Text != "0" && txtposFVC.Text != "") { Po_fvc = txtposFVC.Text; }
+            string Po_fve1 = "0"; if (txtposFVE1.Text != "0" && txtposFVE1.Text != "") { Po_fve1 = txtposFVE1.Text; }
+            string Po_fv3 = "0"; if (txtposFV3.Text != "0" && txtposFV3.Text != "") { Po_fv3 = txtposFV3.Text; }
+            string Po_fef50 = "0"; if (txtposFEF.Text != "0" && txtposFEF.Text != "") { Po_fef50 = txtposFEF.Text; }
+            string Po_fv1_fvc = "0"; if (txtposFV1FVC.Text != "0" && txtposFV1FVC.Text != "") { Po_fv1_fvc = txtposFV1FVC.Text; }
+
+            //%
+            string Po_fvcp = "0"; if (txtposFVCp.Text != "0" && txtposFVCp.Text != "") { Po_fvcp = txtposFVCp.Text; }
+            string Po_fve1p = "0"; if (txtposFVE1p.Text != "0" && txtposFVE1p.Text != "") { Po_fve1p = txtposFVE1p.Text; }
+            string Po_fv3p = "0"; if (txtposFV3p.Text != "0" && txtposFV3p.Text != "") { Po_fv3p = txtposFV3p.Text; }
+            string Po_fef50p = "0"; if (txtposFEFp.Text != "0" && txtposFEFp.Text != "") { Po_fef50p = txtposFEFp.Text; }
+            string Po_fv1_fvcp = "0";
+
+            string ResulNormalAnormal = "1"; if (this.RBResultado.SelectedValue != "1") { ResulNormalAnormal = this.RBResultado.SelectedValue; }
+            int ResulObstruccion = 0;
+            if (this.chkobstruccion.Checked == true)
+            {
+                ResulObstruccion = 1;
+            }
+            else
+            {
+                ResulObstruccion = 0;
+            }
+
+            int ResulRestriccion = 0;
+            if (this.chkRestriccion.Checked == true)
+            {
+                ResulRestriccion = 1;
+            }
+            else
+            {
+                ResulRestriccion = 0;
+            }
+
+            consulta = " INSERT INTO ResultadosPruebasFuncionPulmonar " +
+                        " (Expediente " +
+                        " ,saturacion_02 " +
+                        " ,saturacion_CO " +
+                        " ,P_fvc " +
+                        " ,P_fve1 " +
+                        " ,P_fv3 " +
+                        " ,P_fef50 " +
+                        " ,P_fv1_fvc " +
+                        " ,P_fvcporcen " +
+                        " ,P_fve1porcen " +
+                        " ,P_fv3porcen " +
+                        " ,P_fef50porcen " +
+                        " ,P_fv1_fvcporcen " +
+                        " ,Po_fvc " +
+                        " ,Po_fve1 " +
+                        " ,Po_fv3 " +
+                        " ,Po_fef50 " +
+                        " ,Po_fv1_fvc " +
+                        " ,Po_fvcporcen " +
+                        " ,Po_fve1porcen " +
+                        " ,Po_fv3porcen " +
+                        " ,Po_fef50porcen " +
+                        " ,Po_fv1_fvcporcen " +
+                        " ,ResulNormalAnormal " +
+                        " ,ResulObstruccion " +
+                        " ,ResulRestriccion " +
+                        " ,feno " +
+                        " ,FechaCaptura,edadactual) " +
+                        " VALUES " +
+                        "(" + expediente + " " +
+                        "," + saturacion_02 + " " +
+                        "," + saturacion_CO + " " +
+                        "," + P_fvc + " " +
+                        "," + P_fve1 + " " +
+                        "," + P_fv3 + " " +
+                        "," + P_fef50 + " " +
+                        "," + P_fv1_fvc + " " +
+                        "," + P_fvcp + " " +
+                        "," + P_fve1p + " " +
+                        "," + P_fv3p + " " +
+                        "," + P_fef50p + " " +
+                        "," + P_fv1_fvcp + " " +
+                        "," + Po_fvc + " " +
+                        "," + Po_fve1 + " " +
+                        "," + Po_fv3 + " " +
+                        "," + Po_fef50 + " " +
+                        "," + Po_fv1_fvc + " " +
+                        "," + Po_fvcp + " " +
+                        "," + Po_fve1p + " " +
+                        "," + Po_fv3p + " " +
+                        "," + Po_fef50p + " " +
+                        "," + Po_fv1_fvcp + " " +
+                        "," + ResulNormalAnormal + " " +
+                        "," + ResulObstruccion + " " +
+                        "," + ResulRestriccion + " " +
+                        "," + feno + " " +
+                        ",'" + xfechacaptura.ToString("yyyy-MM-dd") + "' " +
+                        ",'" + edadactual + "') ";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+
+    public void guardarResultadoFuncionPulmonarOLD(string expediente)
     {
         try
         {
@@ -899,7 +1324,473 @@ public partial class resultadoexamenes : System.Web.UI.Page
         }
     }
 
+
+
     public void NuevoResultadoFuncionPulmonar(string expediente)
+    {
+        // si ya existe el dia entonces manda error
+        datos dati = new datos();
+        int idFuncionPulmonar = 0;
+        idFuncionPulmonar = dati.ObtenerInteger("SELECT COUNT(idFuncionPulmonar) FROM ResultadosPruebasFuncionPulmonar WHERE expediente=" + expediente + " AND Convert(varchar(10),FechaCaptura,103)='" + DateTime.Now.ToString("dd/MM/yyyy") + "'");
+
+        if (idFuncionPulmonar != 0)
+        {
+            this.lb_error.Text = "No puede agregar otro registro porque ya existe un registro en esa fecha, Proceda a actualizar los datos";
+            return;
+        }
+
+        try
+        {
+            string consulta = "";
+
+            this.txtfecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
+
+            string xfechanacimiento = dati.ObtenerString("SELECT convert(varchar,tFnac,103) as tFnac FROM datos_generales WHERE expediente='" + expediente + "'");
+            clinica cli = new clinica();
+            this.txtEdadCapturaFuncion.Text = cli.calcularEdad(this.txtfecha.Text, xfechanacimiento);
+
+            string edadactual = this.txtEdadCapturaFuncion.Text;
+
+            string saturacion_02 = "0";
+            string saturacion_CO = "0";
+
+            //pre lts
+            string P_fvc = "0";
+            string P_fve1 = "0";
+            string P_fv3 = "0";
+            string P_fef50 = "0";
+            string P_fv1_fvc = "0";
+
+            //%
+            string P_fvcp = "0";
+            string P_fve1p = "0";
+            string P_fv3p = "0";
+            string P_fef50p = "0";
+            string P_fv1_fvcp = "0";
+
+            //pos lts 
+            string Po_fvc = "0";
+            string Po_fve1 = "0";
+            string Po_fv3 = "0";
+            string Po_fef50 = "0";
+            string Po_fv1_fvc = "0";
+
+            //%
+            string Po_fvcp = "0";
+            string Po_fve1p = "0";
+            string Po_fv3p = "0";
+            string Po_fef50p = "0";
+            string Po_fv1_fvcp = "0";
+
+            consulta = " INSERT INTO ResultadosPruebasFuncionPulmonar " +
+                        " (Expediente " +
+                        " ,saturacion_02 " +
+                        " ,saturacion_CO " +
+
+                        " ,P_fvc " +
+                        " ,P_fve1 " +
+                        " ,P_fv3 " +
+                        " ,P_fef50 " +
+                        " ,P_fv1_fvc " +
+
+                        " ,P_fvcporcen " +
+                        " ,P_fve1porcen " +
+                        " ,P_fv3porcen " +
+                        " ,P_fef50porcen " +
+                        " ,P_fv1_fvcporcen " +
+
+                        " ,Po_fvc " +
+                        " ,Po_fve1 " +
+                        " ,Po_fv3 " +
+                        " ,Po_fef50 " +
+                        " ,Po_fv1_fvc " +
+
+                        " ,Po_fvcporcen " +
+                        " ,Po_fve1porcen " +
+                        " ,Po_fv3porcen " +
+                        " ,Po_fef50porcen " +
+                        " ,Po_fv1_fvcporcen " +
+
+                        " ,ResulNormalAnormal " +
+                        " ,ResulObstruccion " +
+                        " ,ResulRestriccion " +
+
+                        " ,feno " +
+                        " ,FechaCaptura,edadactual) " +
+                        " VALUES " +
+                        "(" + expediente + " " +
+
+                        "," + saturacion_02 + " " +
+                        "," + saturacion_CO + " " +
+
+                        "," + P_fvc + " " +
+                        "," + P_fve1 + " " +
+                        "," + P_fv3 + " " +
+                        "," + P_fef50 + " " +
+                        "," + P_fv1_fvc + " " +
+
+                        "," + P_fvcp + " " +
+                        "," + P_fve1p + " " +
+                        "," + P_fv3p + " " +
+                        "," + P_fef50p + " " +
+                        "," + P_fv1_fvcp + " " +
+
+                        "," + Po_fvc + " " +
+                        "," + Po_fve1 + " " +
+                        "," + Po_fv3 + " " +
+                        "," + Po_fef50 + " " +
+                        "," + Po_fv1_fvc + " " +
+
+                        "," + Po_fvcp + " " +
+                        "," + Po_fve1p + " " +
+                        "," + Po_fv3p + " " +
+                        "," + Po_fef50p + " " +
+                        "," + Po_fv1_fvcp + " " +
+
+                        ", 1  " +
+                        ", 0 " +
+                        ",0 " +
+
+                        ",0 " +
+                        ",'" + DateTime.Now.ToString("yyyy-MM-dd") + "' " +
+                        ",'" + edadactual + "') ";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+            this.lstFechas.DataBind();
+            this.lstFechasGabinete.DataBind();
+            this.lstFechasLaboratorio.DataBind();
+            this.txt_saturaciono2.Focus();
+            cargarResultadoFuncionPulmonar(expediente);
+            this.RBResultado.SelectedValue = "1";
+            this.chkobstruccion.Checked = false;
+            this.chkRestriccion.Checked = false;
+            HabilitaChecks();
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+
+    public void NuevoResultadoLaboratorio(string expediente)
+    {
+        // si ya existe el dia entonces manda error
+        datos dati = new datos();
+        int idLaboratorio = 0;
+        idLaboratorio = dati.ObtenerInteger("SELECT COUNT(idLaboratorio) FROM Resultados_ExamenesLaboratorios WHERE expediente=" + expediente + " AND Convert(varchar(10),FechaCaptura,103)='" + DateTime.Now.ToString("dd/MM/yyyy") + "'");
+
+        if (idLaboratorio != 0)
+        {
+            this.lb_error.Text = "No puede agregar otro registro porque ya existe un registro en esa fecha, Proceda a actualizar los datos";
+            return;
+        }
+
+        try
+        {
+            string consulta = "";
+
+            this.txtFechaCaptura.Text = DateTime.Now.ToString("dd/MM/yyyy");
+
+            string xfechanacimiento = dati.ObtenerString("SELECT convert(varchar,tFnac,103) as tFnac FROM datos_generales WHERE expediente='" + expediente + "'");
+            clinica cli = new clinica();
+            this.txtEdadCaptura.Text = cli.calcularEdad(this.txtFechaCaptura.Text, xfechanacimiento);
+
+            string edadactual = this.txtEdadCaptura.Text;
+
+            string Bhemoglobina = getStringVacio("");
+            string Bhemoglobina1 = "";
+            string Bleucositos = getStringVacio("");
+            string Bleucositos1 = "";
+            string Beoscinofilos = getStringVacio("");
+            string Beoscinofilos1 = "";
+            string Bneutros = getStringVacio("");
+            string Bneutros1 = "";
+            string Botras_alteraciones = regresabit(false);
+            string Botras_alteraciones1 = "";
+
+            string Cno_tiene = regresabit(false);
+            string Cascaris = regresabit(false);
+            string Ctricocefalos = regresabit(false);
+            string Camibas = regresabit(false);
+            string Cguiardia = regresabit(false);
+            string Cuncinaria = regresabit(false);
+            string Cotros = regresabit(false);
+            string Cotros1 = "";
+
+            string Enormal = regresabit(false);
+            string Einfeccion = regresabit(false);
+            string Eeritrocituria = regresabit(false);
+            string Ealbuminaria = regresabit(false);
+            string Eotro = regresabit(false);
+            string Eotro1 = "";
+
+            string CitologiaNasal = "1";
+
+            string Lige = getStringVacio("");
+            string Lige1 = "";
+            string Liga = getStringVacio("");
+            string Liga1 = "";
+            string Ligm = getStringVacio("");
+            string Ligm1 = "";
+            string Ligg = getStringVacio("");
+            string Ligg1 = txtIGG2.Text;
+            string Lsubtipos = getStringVacio("");
+            string Lnotas_igg = getStringVacio("");
+
+            string Rnegativas = "0";
+            string Rpositivas = "0";
+
+            string Rotros = "";
+            string Lotros_estudios = regresabit(false);
+
+            string Lphadiatop = regresabit(false);
+            string Lfx5 = regresabit(false);
+
+            string Lotros_estudios1 = "";
+
+            consulta = " INSERT INTO Resultados_ExamenesLaboratorios " +
+                        " (Expediente " +
+                        " ,Bhemoglobina " +
+                        " ,Bhemoglobina1 " +
+                        " ,Bleucositos " +
+                        " ,Bleucositos1 " +
+                        " ,Beoscinofilos " +
+                        " ,Beoscinofilos1 " +
+                        " ,Bneutros " +
+                        " ,Bneutros1 " +
+                        " ,Botras_alteraciones " +
+                        " ,Botras_alteraciones1 " +
+                        " ,Cno_tiene " +
+                        " ,Cascaris " +
+                        " ,Ctricocefalos " +
+                        " ,Camibas " +
+                        " ,Cguiardia " +
+                        " ,Cuncinaria " +
+                        " ,Cotros " +
+                        " ,Cotros1 " +
+                        " ,Enormal " +
+                        " ,Einfeccion " +
+                        " ,Eeritrocituria " +
+                        " ,Ealbuminaria " +
+                        " ,Eotro " +
+                        " ,Eotro1 " +
+                        " ,CitologiaNasal " +
+                        " ,Lige " +
+                        " ,Lige1 " +
+                        " ,Liga " +
+                        " ,Liga1 " +
+                        " ,Ligm " +
+                        " ,Ligm1 " +
+                        " ,Ligg " +
+                        " ,Ligg1 " +
+                        " ,Lsubtipos " +
+                        " ,Lnotas_igg " +
+                        " ,Rnegativas " +
+                        " ,Rpositivas " +
+                        " ,Rotros " +
+                        " ,Lotros_estudios " +
+                        " ,Lotros_estudios1 " +
+                        " ,FechaCaptura,phadiatop,fx5,edadactual) " +
+                        " VALUES " +
+                        "(" + expediente + " " +
+                        "," + Bhemoglobina + " " +
+                        ",'" + Bhemoglobina1 + "' " +
+                        "," + Bleucositos + " " +
+                        ",'" + Bleucositos1 + "' " +
+                        "," + Beoscinofilos + " " +
+                        ",'" + Beoscinofilos1 + "' " +
+                        "," + Bneutros + " " +
+                        ",'" + Bneutros1 + "' " +
+                        "," + Botras_alteraciones + " " +
+                        ",'" + Botras_alteraciones1 + "' " +
+                        "," + Cno_tiene + " " +
+                        "," + Cascaris + " " +
+                        "," + Ctricocefalos + " " +
+                        "," + Camibas + " " +
+                        "," + Cguiardia + " " +
+                        "," + Cuncinaria + " " +
+                        "," + Cotros + " " +
+                        ",'" + Cotros1 + "' " +
+                        "," + Enormal + " " +
+                        "," + Einfeccion + " " +
+                        "," + Eeritrocituria + " " +
+                        "," + Ealbuminaria + " " +
+                        "," + Eotro + " " +
+                        ",'" + Eotro1 + "' " +
+                        "," + CitologiaNasal + " " +
+                        "," + Lige + " " +
+                        ",'" + Lige1 + "' " +
+                        "," + Liga + " " +
+                        ",'" + Liga1 + "' " +
+                        "," + Ligm + " " +
+                        ",'" + Ligm1 + "' " +
+                        "," + Ligg + " " +
+                        ",'" + Ligg1 + "' " +
+                        ",'" + Lsubtipos + "' " +
+                        ",'" + Lnotas_igg + "' " +
+                        "," + Rnegativas + " " +
+                        "," + Rpositivas + " " +
+                        ",'" + Rotros + "' " +
+                        "," + Lotros_estudios + " " +
+                        ",'" + Lotros_estudios1 + "' " +
+                        ",'" + DateTime.Now.ToString("yyyy-MM-dd") + "' " +
+                        "," + Lphadiatop + " " +
+                        "," + Lfx5 + " " +
+                        ",'" + edadactual + "') ";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+
+            this.lstFechas.DataBind();
+            this.lstFechasGabinete.DataBind();
+            this.lstFechasLaboratorio.DataBind();
+
+            cargarResultadoLaboratorios(expediente);
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+
+
+    public void NuevoResultadoGabinete(string expediente)
+    {
+        // si ya existe el dia entonces manda error
+        datos dati = new datos();
+        int idGabinete = 0;
+        idGabinete = dati.ObtenerInteger("SELECT COUNT(idGabinete) FROM Resultados_Examenes WHERE expediente=" + expediente + " AND Convert(varchar(10),FechaCaptura,103)='" + DateTime.Now.ToString("dd/MM/yyyy") + "'");
+
+        if (idGabinete != 0)
+        {
+            this.lb_error.Text = "No puede agregar otro registro porque ya existe un registro en esa fecha, Proceda a actualizar los datos";
+            return;
+        }
+
+        try
+        {
+            string consulta = "";
+
+            this.txtFechaCapturaGabinete.Text = DateTime.Now.ToString("dd/MM/yyyy");
+
+            string xfechanacimiento = dati.ObtenerString("SELECT convert(varchar,tFnac,103) as tFnac FROM datos_generales WHERE expediente='" + expediente + "'");
+            clinica cli = new clinica();
+            this.txtEdadCapturaGabinete.Text = cli.calcularEdad(this.txtFechaCapturaGabinete.Text, xfechanacimiento);
+
+            string edadactual = this.txtEdadCapturaGabinete.Text;
+
+            int Lanormal = 0;
+            int Laadenoiditis = 0;
+            string Laobstructiva = "0";
+            string Lano_obstrutiva = "0";
+
+            if (rbllateralcuello.SelectedValue == "1")
+            {
+                Lanormal = 1;
+            }
+            if (rbllateralcuello.SelectedValue == "2")
+            {
+                Laadenoiditis = 1;
+                Laobstructiva = regresabit(false);
+                Lano_obstrutiva = regresabit(false);
+            }
+
+            string Sno_tiene = regresabit(false);
+            string Scmto_de_cornetes = regresabit(false);
+            string Ssenos_velados = regresabit(false);
+            string Squiste = regresabit(false);
+            string Spolipos = regresabit(false);
+            string Sdesviacion_septal = regresabit(false);
+            string Sotros = regresabit(false);
+            string Sotros1 = "";
+
+            string Tnormal = regresabit(false);
+            string Tsobredistencion = regresabit(false);
+            string Tbronquitis = regresabit(false);
+            string Tneumonia = regresabit(false);
+            string Tcuerpo_extraño = regresabit(false);
+            string Tderrame = regresabit(false);
+            string Tatelectasia = regresabit(false);
+            string Tcardiomegalia = regresabit(false);
+            string Tpulmonar = regresabit(false);
+
+            string Gotros_estudios = regresabit(false);
+            string Gotros_estudios1 = "";
+
+            consulta = " INSERT INTO Resultados_Examenes " +
+                        " (Expediente " +
+
+                        " ,Lanormal " +
+                        " ,Laadenoiditis " +
+                        " ,Laobstructiva " +
+                        " ,Lano_obstrutiva " +
+                        " ,Sno_tiene " +
+                        " ,Scmto_de_cornetes " +
+                        " ,Ssenos_velados " +
+                        " ,Squiste " +
+                        " ,Spolipos " +
+                        " ,Sdesviacion_septal " +
+                        " ,Sotros " +
+                        " ,Sotros1 " +
+                        " ,Tnormal " +
+                        " ,Tsobredistencion " +
+                        " ,Tbronquitis " +
+                        " ,Tneumonia " +
+                        " ,Tcuerpo_extraño " +
+                        " ,Tderrame " +
+                        " ,Tatelectasia " +
+                        " ,Tcardiomegalia " +
+                        " ,Tpulmonar " +
+                        " ,Gotros_estudios " +
+                        " ,Gotros_estudios1 " +
+                        " ,FechaCaptura,edadactual) " +
+                        " VALUES " +
+                        "(" + expediente + " " +
+
+                        "," + Lanormal + " " +
+                        "," + Laadenoiditis + " " +
+                        "," + Laobstructiva + " " +
+                        "," + Lano_obstrutiva + " " +
+                        "," + Sno_tiene + " " +
+                        "," + Scmto_de_cornetes + " " +
+                        "," + Ssenos_velados + " " +
+                        "," + Squiste + " " +
+                        "," + Spolipos + " " +
+                        "," + Sdesviacion_septal + " " +
+                        "," + Sotros + " " +
+                        ",'" + Sotros1 + "' " +
+                        "," + Tnormal + " " +
+                        "," + Tsobredistencion + " " +
+                        "," + Tbronquitis + " " +
+                        "," + Tneumonia + " " +
+                        "," + Tcuerpo_extraño + " " +
+                        "," + Tderrame + " " +
+                        "," + Tatelectasia + " " +
+                        "," + Tcardiomegalia + " " +
+                        "," + Tpulmonar + " " +
+                        "," + Gotros_estudios + " " +
+                        ",'" + Gotros_estudios1 + "' " +
+                        ",'" + DateTime.Now.ToString("yyyy-MM-dd") + "'" +
+                        ",'" + edadactual + "') ";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+
+            this.lstFechas.DataBind();
+            this.lstFechasGabinete.DataBind();
+            this.lstFechasLaboratorio.DataBind();
+
+            cargarResultadoexamenes(expediente);
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+
+
+    public void NuevoResultadoFuncionPulmonarOLD(string expediente)
     {
 
         // si ya existe el dia entonces manda error
@@ -1079,7 +1970,7 @@ public partial class resultadoexamenes : System.Web.UI.Page
     }
 
 
-    public void NuevoResultadoLaboratorio(string expediente)
+    public void NuevoResultadoLaboratorioOLD(string expediente)
     {
 
         // si ya existe el dia entonces manda error
@@ -1274,7 +2165,7 @@ public partial class resultadoexamenes : System.Web.UI.Page
         }
     }
 
-    public void NuevoResultadoGabinete(string expediente)
+    public void NuevoResultadoGabineteOLD(string expediente)
     {
 
         // si ya existe el dia entonces manda error
@@ -1432,8 +2323,97 @@ public partial class resultadoexamenes : System.Web.UI.Page
             regresa = "0";
         return regresa;
     }
+
+
+
     //Actualizar Informacion 2da pestaña
+
+    // cambio 14/10/2026 por un error en la concatenacion de la fecha
+    // se deja el codigo anterior abajo con el postfijo OLD
     public void actulizarResultadoexamenes(string expediente)
+    {
+        try
+        {
+            string Lanormal = "0";
+            string Laadenoiditis = "0";
+            string Laobstructiva = "0";
+            string Lano_obstrutiva = "0";
+
+            DateTime xfechacaptura = DateTime.Parse(this.txtFechaCapturaGabinete.Text);
+            string edadactual = this.txtEdadCapturaGabinete.Text;
+
+            if (rbllateralcuello.SelectedValue == "1")
+            {
+                Lanormal = "1";
+            }
+            if (rbllateralcuello.SelectedValue == "2")
+            {
+                Laadenoiditis = "1";
+                Laobstructiva = regresabit(cbobstructiva.Checked);
+                Lano_obstrutiva = regresabit(cbnoobstructiva.Checked);
+            }
+
+            string Sno_tiene = regresabit(cbl_senosparan.Items[0].Selected);
+            string Scmto_de_cornetes = regresabit(cbl_senosparan.Items[1].Selected);
+            string Ssenos_velados = regresabit(cbl_senosparan.Items[2].Selected);
+            string Squiste = regresabit(cbl_senosparan.Items[3].Selected);
+            string Spolipos = regresabit(cbl_senosparan.Items[4].Selected);
+            string Sdesviacion_septal = regresabit(cbl_senosparan.Items[5].Selected);
+            string Sotros = regresabit(cbl_senosparan.Items[6].Selected);
+            string Sotros1 = txt_otrossenospara.Text.Replace("'", "''"); // Evitar error de comillas
+
+            string Tnormal = regresabit(cbl_torax.Items[0].Selected);
+            string Tsobredistencion = regresabit(cbl_torax.Items[1].Selected);
+            string Tbronquitis = regresabit(cbl_torax.Items[2].Selected);
+            string Tneumonia = regresabit(cbl_torax.Items[3].Selected);
+            string Tcuerpo_extraño = regresabit(cbl_torax.Items[4].Selected);
+            string Tderrame = regresabit(cbl_torax.Items[5].Selected);
+            string Tatelectasia = regresabit(cbl_torax.Items[6].Selected);
+            string Tcardiomegalia = regresabit(cbl_torax.Items[7].Selected);
+            string Tpulmonar = regresabit(cbl_torax.Items[8].Selected);
+
+            string Gotros_estudios = regresabit(cbgabineteotros.Checked);
+            string Gotros_estudios1 = txtgabineteotros.Text.Replace("'", "''");
+
+            string consulta = "UPDATE Resultados_Examenes SET " +
+                              "  Lanormal =" + Lanormal + " " +
+                              " ,Laadenoiditis =" + Laadenoiditis + " " +
+                              " ,Laobstructiva =" + Laobstructiva + " " +
+                              " ,Lano_obstrutiva =" + Lano_obstrutiva + " " +
+                              " ,Sno_tiene =" + Sno_tiene + " " +
+                              " ,Scmto_de_cornetes =" + Scmto_de_cornetes + " " +
+                              " ,Ssenos_velados =" + Ssenos_velados + " " +
+                              " ,Squiste =" + Squiste + " " +
+                              " ,Spolipos =" + Spolipos + " " +
+                              " ,Sdesviacion_septal =" + Sdesviacion_septal + " " +
+                              " ,Sotros =" + Sotros + " " +
+                              " ,Sotros1 ='" + Sotros1 + "' " +
+                              " ,Tnormal =" + Tnormal + " " +
+                              " ,Tsobredistencion =" + Tsobredistencion + " " +
+                              " ,Tbronquitis =" + Tbronquitis + " " +
+                              " ,Tneumonia =" + Tneumonia + " " +
+                              " ,Tcuerpo_extraño =" + Tcuerpo_extraño + " " +
+                              " ,Tderrame =" + Tderrame + " " +
+                              " ,Tatelectasia =" + Tatelectasia + " " +
+                              " ,Tcardiomegalia =" + Tcardiomegalia + " " +
+                              " ,Tpulmonar =" + Tpulmonar + " " +
+                              " ,Gotros_estudios =" + Gotros_estudios + " " +
+                              " ,Gotros_estudios1 ='" + Gotros_estudios1 + "' " +
+                              " ,FechaCaptura ='" + xfechacaptura.ToString("yyyy-MM-dd") + "' " +
+                              " ,edadactual ='" + edadactual + "' " +
+                              " WHERE Expediente = " + expediente +
+                              " AND CONVERT(varchar(10), FechaCaptura, 103) = '" + xfechacaptura.ToString("dd/MM/yyyy") + "'";
+
+            datos d = new datos();
+            d.obtenerdt(consulta);
+        }
+        catch (Exception ex)
+        {
+            lb_error.Text = ex.Message;
+        }
+    }
+
+    public void actulizarResultadoexamenesOLD(string expediente)
     {
         try
         {
@@ -1525,7 +2505,142 @@ public partial class resultadoexamenes : System.Web.UI.Page
         }
     }
     //Actualizar Informacion 1ra pestaña
-    public void actulizarResultadoLaboratorios(string expediente)
+   
+public void actulizarResultadoLaboratorios(string expediente)
+{
+    try
+    {
+        // Parsear la fecha del TextBox para asegurar formato estricto
+        DateTime dtFechaCaptura = DateTime.Parse(this.txtFechaCaptura.Text);
+        string edadactual = this.txtEdadCaptura.Text;
+        
+        string consulta = "";
+        string Bhemoglobina = getStringVacio(txthemoglobina1.Text);
+        string Bhemoglobina1 = txthemoglobina2.Text;
+        string Bleucositos = getStringVacio(txtleocusitos1.Text);
+        string Bleucositos1 = txtleocusitos2.Text;
+        string Beoscinofilos = getStringVacio(txtEoscinofilos1.Text);
+        string Beoscinofilos1 = txtEoscinofilos2.Text;
+        string Bneutros = getStringVacio(txtNeuros1.Text);
+        string Bneutros1 = txtNeuros2.Text;
+
+        string vitaminad = getStringVacio(txtVitaminaD.Text);
+        string vitaminad2 = txtVitaminaD2.Text;
+
+        string Botras_alteraciones = regresabit(cbOtrasalteraciones.Checked);
+        string Botras_alteraciones1 = txtOtrasalteraciones.Text;
+
+        string Cno_tiene = regresabit(cblCopros.Items[0].Selected);
+        string Cascaris = regresabit(cblCopros.Items[1].Selected);
+        string Ctricocefalos = regresabit(cblCopros.Items[2].Selected);
+        string Camibas = regresabit(cblCopros.Items[3].Selected);
+        string Cguiardia = regresabit(cblCopros.Items[4].Selected);
+        string Cuncinaria = regresabit(cblCopros.Items[5].Selected);
+        string Cotros = regresabit(cblCopros.Items[6].Selected);
+        string Cotros1 = txtcomprootro.Text;
+
+        string Enormal = regresabit(cblEGO.Items[0].Selected);
+        string Einfeccion = regresabit(cblEGO.Items[1].Selected);
+        string Eeritrocituria = regresabit(cblEGO.Items[2].Selected);
+        string Ealbuminaria = regresabit(cblEGO.Items[3].Selected);
+        string Eotro = regresabit(cblEGO.Items[4].Selected);
+        string Eotro1 = cbegotro.Text;
+
+        string CitologiaNasal = ddlCitologianasal.SelectedValue;
+
+        string Lige = getStringVacio(txtIGEserica1.Text);
+        string Lige1 = txtIGEserica2.Text;
+        string Liga = getStringVacio(txtIGA.Text);
+        string Liga1 = txtIGA1.Text;
+        string Ligm = getStringVacio(txtIGM1.Text);
+        string Ligm1 = txtIGM2.Text;
+        string Ligg = getStringVacio(txtIGG1.Text);
+        string Ligg1 = txtIGG2.Text;
+        string Lsubtipos = getStringVacio(txtSubtipos.Text);
+        string Lnotas_igg = getStringVacio(txtNotasIGG.Text);
+      
+        string Rnegativas = "0";
+        string Rpositivas = "0";
+        if (rblreaccionfebriles.SelectedValue == "1")
+        {
+            Rnegativas = "1";
+        }
+        if (rblreaccionfebriles.SelectedValue == "2")
+        {
+            Rpositivas = "1";
+        }
+
+        string Rotros = txt_sintomas.Text;
+
+        string Lotros_estudios = regresabit(cbotrosstudiosexa.Checked);
+
+        string Lphadiatop = regresabit(cbphadiatop.Checked);
+        string Lfx5 = regresabit(cbfx5.Checked);
+
+        string Lotros_estudios1 = txtotrosresultadosexa.Text;
+
+        string Linmunotext = this.inmunotext.Text;
+
+        consulta = "UPDATE Resultados_ExamenesLaboratorios SET " +
+                    " Bhemoglobina =" + Bhemoglobina + " " +
+                    " ,Bhemoglobina1 ='" + Bhemoglobina1 + "' " +
+                    " ,Bleucositos =" + Bleucositos + " " +
+                    " ,Bleucositos1 ='" + Bleucositos1 + "' " +
+                    " ,Beoscinofilos =" + Beoscinofilos + " " +
+                    " ,Beoscinofilos1 ='" + Beoscinofilos1 + "' " +
+                    " ,Bneutros =" + Bneutros + " " +
+                    " ,Bneutros1 ='" + Bneutros1 + "' " +
+                    " ,Botras_alteraciones =" + Botras_alteraciones + " " +
+                    " ,Botras_alteraciones1 ='" + Botras_alteraciones1 + "' " +
+                    " ,Cno_tiene =" + Cno_tiene + " " +
+                    " ,Cascaris =" + Cascaris + " " +
+                    " ,Ctricocefalos =" + Ctricocefalos + " " +
+                    " ,Camibas =" + Camibas + " " +
+                    " ,Cguiardia =" + Cguiardia + " " +
+                    " ,Cuncinaria =" + Cuncinaria + " " +
+                    " ,Cotros =" + Cotros + " " +
+                    " ,Cotros1 ='" + Cotros1 + "' " +
+                    " ,Enormal =" + Enormal + " " +
+                    " ,Einfeccion =" + Einfeccion + " " +
+                    " ,Eeritrocituria =" + Eeritrocituria + " " +
+                    " ,Ealbuminaria =" + Ealbuminaria + " " +
+                    " ,Eotro =" + Eotro + " " +
+                    " ,Eotro1 ='" + Eotro1 + "' " +
+                    " ,CitologiaNasal =" + CitologiaNasal + " " +
+                    " ,Lige =" + Lige + " " +
+                    " ,Lige1 ='" + Lige1 + "' " +
+                    " ,Liga =" + Liga + " " +
+                    " ,Liga1 ='" + Liga1 + "' " +
+                    " ,Ligm =" + Ligm + " " +
+                    " ,Ligm1 ='" + Ligm1 + "' " +
+                    " ,Ligg =" + Ligg + " " +
+                    " ,Ligg1 ='" + Ligg1 + "' " +
+                    " ,Lsubtipos ='" + Lsubtipos + "' " +
+                    " ,Lnotas_igg ='" + Lnotas_igg + "' " +
+                    " ,Rnegativas =" + Rnegativas + " " +
+                    " ,Rpositivas =" + Rpositivas + " " +
+                    " ,Rotros ='" + Rotros + "' " +
+                    " ,Lotros_estudios =" + Lotros_estudios + " " +
+                    " ,Lotros_estudios1 ='" + Lotros_estudios1 + "' " +
+                    " ,phadiatop =" + Lphadiatop + " " +
+                    " ,fx5 =" + Lfx5 + " " +
+                    " ,inmunotext ='" + Linmunotext + "' " +
+                    " ,vitaminad =" + vitaminad + " " +
+                    " ,vitaminad2 ='" + vitaminad2 + "' " +
+                    " Where Expediente=" + expediente +
+                    " AND Convert(varchar(10),FechaCaptura,103)='" + dtFechaCaptura.ToString("dd/MM/yyyy") + "'";
+
+        datos d = new datos();
+        d.obtenerdt(consulta);
+    }
+    catch (Exception ex)
+    {
+        lb_error.Text = ex.Message;
+    }
+}
+
+
+    public void actulizarResultadoLaboratoriosOLD(string expediente)
     {
         try
         {
@@ -1664,6 +2779,114 @@ public partial class resultadoexamenes : System.Web.UI.Page
 
     // tercer pestaña
     public void actulizarResultadoFuncionPulmonar(string expediente)
+{
+    try
+    {
+        string consulta = "";
+
+        // Parseo seguro de la fecha del TextBox
+        DateTime dtFechaCaptura = DateTime.Parse(this.txtfecha.Text);
+        string edadactual = this.txtEdadCapturaFuncion.Text;
+
+        string feno = "0";
+        if (txtfeno.Text != "")
+        {
+            feno = txtfeno.Text;
+        }
+
+        string saturacion_02 = "0"; if (txt_saturaciono2.Text != "0" && txt_saturaciono2.Text != "") { saturacion_02 = txt_saturaciono2.Text; }
+        string saturacion_CO = "0"; if (txt_saturacionoCo.Text != "0" && txt_saturacionoCo.Text != "") { saturacion_CO = txt_saturacionoCo.Text; }
+
+        //pre lts
+        string P_fvc = "0"; if (txtFVC.Text != "0" && txtFVC.Text != "") { P_fvc = txtFVC.Text; }
+        string P_fve1 = "0"; if (txtFVE1.Text != "0" && txtFVE1.Text != "") { P_fve1 = txtFVE1.Text; }
+        string P_fv3 = "0"; if (txtFV3.Text != "0" && txtFV3.Text != "") { P_fv3 = txtFV3.Text; }
+        string P_fef50 = "0"; if (txtFEF.Text != "0" && txtFEF.Text != "") { P_fef50 = txtFEF.Text; }
+        string P_fv1_fvc = "0"; if (txtpreFV1FVC.Text != "0" && txtpreFV1FVC.Text != "") { P_fv1_fvc = txtpreFV1FVC.Text; }
+
+        //pre %
+        string P_fvcp = "0"; if (txtFVCp.Text != "0" && txtFVCp.Text != "") { P_fvcp = txtFVCp.Text; }
+        string P_fve1p = "0"; if (txtFVE1p.Text != "0" && txtFVE1p.Text != "") { P_fve1p = txtFVE1p.Text; }
+        string P_fv3p = "0"; if (txtFV3p.Text != "0" && txtFV3p.Text != "") { P_fv3p = txtFV3p.Text; }
+        string P_fef50p = "0"; if (txtFEFp.Text != "0" && txtFEFp.Text != "") { P_fef50p = txtFEFp.Text; }
+        string P_fv1_fvcp = "0";
+
+        //pro lts
+        string Po_fvc = "0"; if (txtposFVC.Text != "0" && txtposFVC.Text != "") { Po_fvc = txtposFVC.Text; }
+        string Po_fve1 = "0"; if (txtposFVE1.Text != "0" && txtposFVE1.Text != "") { Po_fve1 = txtposFVE1.Text; }
+        string Po_fv3 = "0"; if (txtposFV3.Text != "0" && txtposFV3.Text != "") { Po_fv3 = txtposFV3.Text; }
+        string Po_fef50 = "0"; if (txtposFEF.Text != "0" && txtposFEF.Text != "") { Po_fef50 = txtposFEF.Text; }
+        string Po_fv1_fvc = "0"; if (txtposFV1FVC.Text != "0" && txtposFV1FVC.Text != "") { Po_fv1_fvc = txtposFV1FVC.Text; }
+
+        //pro %
+        string Po_fvcp = "0"; if (txtposFVCp.Text != "0" && txtposFVCp.Text != "") { Po_fvcp = txtposFVCp.Text; }
+        string Po_fve1p = "0"; if (txtposFVE1p.Text != "0" && txtposFVE1p.Text != "") { Po_fve1p = txtposFVE1p.Text; }
+        string Po_fv3p = "0"; if (txtposFV3p.Text != "0" && txtposFV3p.Text != "") { Po_fv3p = txtposFV3p.Text; }
+        string Po_fef50p = "0"; if (txtposFEFp.Text != "0" && txtposFEFp.Text != "") { Po_fef50p = txtposFEFp.Text; }
+        string Po_fv1_fvcp = "0";
+
+        string ResulNormalAnormal = "1"; if (this.RBResultado.SelectedValue != "1") { ResulNormalAnormal = this.RBResultado.SelectedValue; }
+        
+        int ResulObstruccion = 0;
+        if (this.chkobstruccion.Checked == true)
+        {
+            ResulObstruccion = 1;
+        }
+        else
+        {
+            ResulObstruccion = 0;
+        }
+
+        int ResulRestriccion = 0;
+        if (this.chkRestriccion.Checked == true)
+        {
+            ResulRestriccion = 1;
+        }
+        else
+        {
+            ResulRestriccion = 0;
+        }
+
+        consulta = "UPDATE ResultadosPruebasFuncionPulmonar SET " +
+                    " saturacion_02 =" + saturacion_02 + " " +
+                    " ,saturacion_CO =" + saturacion_CO + " " +
+                    " ,P_fvc =" + P_fvc + " " +
+                    " ,P_fve1 =" + P_fve1 + " " +
+                    " ,P_fv3 =" + P_fv3 + " " +
+                    " ,P_fef50 =" + P_fef50 + " " +
+                    " ,P_fv1_fvc =" + P_fv1_fvc + " " +
+                    " ,P_fvcporcen =" + P_fvcp + " " +
+                    " ,P_fve1porcen =" + P_fve1p + " " +
+                    " ,P_fv3porcen =" + P_fv3p + " " +
+                    " ,P_fef50porcen =" + P_fef50p + " " +
+                    " ,P_fv1_fvcporcen =" + P_fv1_fvcp + " " +
+                    " ,Po_fvc =" + Po_fvc + " " +
+                    " ,Po_fve1 =" + Po_fve1 + " " +
+                    " ,Po_fv3 =" + Po_fv3 + " " +
+                    " ,Po_fef50 =" + Po_fef50 + " " +
+                    " ,Po_fv1_fvc =" + Po_fv1_fvc + " " +
+                    " ,Po_fvcporcen =" + Po_fvcp + " " +
+                    " ,Po_fve1porcen =" + Po_fve1p + " " +
+                    " ,Po_fv3porcen =" + Po_fv3p + " " +
+                    " ,Po_fef50porcen =" + Po_fef50p + " " +
+                    " ,Po_fv1_fvcporcen =" + Po_fv1_fvcp + " " +
+                    " ,ResulNormalAnormal =" + ResulNormalAnormal + " " +
+                    ", ResulObstruccion =" + ResulObstruccion + " " +
+                    ", ResulRestriccion =" + ResulRestriccion + " " +
+                    " ,feno =" + feno + " " +
+                    " Where Expediente=" + expediente +
+                    " AND Convert(varchar(10),FechaCaptura,103)='" + dtFechaCaptura.ToString("dd/MM/yyyy") + "'";
+
+        datos d = new datos();
+        d.obtenerdt(consulta);
+    }
+    catch (Exception ex)
+    {
+        lb_error.Text = ex.Message;
+    }
+}
+
+    public void actulizarResultadoFuncionPulmonarOLD(string expediente)
     {
         try
         {

@@ -73,7 +73,7 @@
             <asp:Label ID="lb_error" runat="server" ForeColor="Red"></asp:Label>
             </div>             
             <div id="piepagina">
-                <p>Derechos Reservados (c) 2024 Sistema Clinica 3  ALEVER.</p>
+                <p>Derechos Reservados (c) 2027 Sistema Clinica 3  ALEVER.</p>
             </div>                
         </div>
     </form>
